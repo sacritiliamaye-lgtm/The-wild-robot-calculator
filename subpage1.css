@@ -39,17 +39,21 @@ header {
 .menu {
     z-index: 200;
     display: flex;
-    top: 0px;
+    top: 8px;
     left: 30px;
     position: absolute;
+    max-height: 84px;
+    width: auto;
 }
 
 .logo {
     z-index: 200;
     display: flex;
-    top: 0px;
+    top: 2px;
     left: 170px;
     position: absolute;
+    max-height: 84px;
+    width: auto;
 }
 
 .link1, .link2, .link3 {
