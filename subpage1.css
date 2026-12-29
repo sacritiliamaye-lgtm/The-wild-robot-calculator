@@ -15,140 +15,152 @@ body {
 	background-position: center;
 	background-repeat: no-repeat;
 	background-attachment: fixed;
+	padding: 118px 0 64px;
+	color: white;
+	box-sizing: border-box;
+	overflow-x: hidden;
 }
 
+/* Header */
 header {
 	position: fixed;
 	top: 0;
-	left: -1px;
+	left: 0;
 	width: 100%;
-	height: 100px;
-	background: rgba(255, 255, 255, 0.1);
-	backdrop-filter: blur(4px);
+	height: 82px;
+	padding: 0 32px;
+	box-sizing: border-box;
+	background: rgba(14, 38, 66, 0.72);
+	backdrop-filter: blur(6px);
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	font-size: 24px;
-	font-weight: bold;
+	gap: 28px;
 	color: white;
-	z-index: 100;
-	border-bottom: 1px solid #5d6887;
-}
-
-.menu {
 	z-index: 200;
-	display: flex;
-	top: -10px;
-	left: 10px;
-	position: absolute;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+.menu,
 .logo {
-	z-index: 200;
+	position: static;
 	display: flex;
-	top: -10px;
-	left: 200px;
-	position: absolute;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	gap: 44px;
+	margin-left: 14%;
 }
 
 .link1,
 .link2,
 .link3 {
-	z-index: 200;
-	display: flex;
-	text-align: center;
-	position: absolute;
+	position: static;
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	font-family: 'Microsoft JhengHei Light', sans-serif;
-	letter-spacing: 3px;
-	font-size: 17px;
-	transition: transform 0.3s ease, background 0.3s ease;
+	letter-spacing: 2px;
+	font-size: 18px;
+	transition: transform 0.25s ease, opacity 0.25s ease;
 	cursor: pointer;
 }
-
-.link1 { left: 650px; }
-.link2 { left: 760px; }
-.link3 { left: 870px; }
 
 .link1:hover,
 .link2:hover,
 .link3:hover {
-	transform: scale(1.1);
+	transform: translateY(-2px);
 }
 
+/* Tutorial banner + overlapping dialogue box */
 .popup-container {
-	position: fixed;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	background: rgba(0, 0, 0, 0.5);
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	z-index: 1000;
+	position: relative;
+	width: min(920px, 92vw);
+	margin: 12px auto 0 76px;
+	z-index: 20;
 }
 
 .popup-box {
-	background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-	position: fixed;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	padding: 20px;
-	border-radius: 10px;
-	z-index: 1000;
+	position: relative;
 	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-.popup-image {
-	position: absolute;
-	left: -200px;
-	bottom: -190px;
-	width: 300px;
-	height: 500px;
+	align-items: flex-start;
+	gap: 24px;
+	padding: 22px 26px 34px;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #061233 0%, #102b6e 55%, #1d4396 100%);
+	border: 1px solid rgba(155, 185, 255, 0.35);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+	animation: fadeIn 0.35s ease;
 }
 
 .popup-text {
+	position: relative;
+	margin-top: 66px;
+	margin-left: 48px;
+	padding: 22px 26px;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #1b439c 0%, #2d5ec4 52%, #4a7be0 100%);
+	border: 1px solid rgba(210, 226, 255, 0.45);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 	color: white;
-	overflow: hidden;
 	font-family: "Micro 5", sans-serif;
-	font-size: 35px;
+	font-size: 28px;
+	line-height: 1.25;
+	z-index: 30;
 }
 
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-		transform: translateY(-20px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-.computation {
+/* Standing robot cutout overlapping tutorial & form */
+.popup-image {
 	position: absolute;
-	margin-top: 400px;
-	margin-left: 70px;
-	background: linear-gradient(#0c2e7d, #446ac2);
-	border-radius: 10%;
+	left: 135px;
+	top: 76px;
+	width: 155px;
+	height: auto;
+	pointer-events: none;
+	z-index: 40;
+}
+
+/* Calculator panel on the lower left */
+.computation {
+	position: relative;
+	width: min(410px, 90vw);
+	margin: -28px 0 24px 76px;
+	padding: 24px 26px;
+	border-radius: 16px;
+	background: linear-gradient(180deg, #12317a 0%, #2852ad 100%);
+	border: 1.5px solid rgba(170, 198, 255, 0.4);
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 	color: white;
 	font-family: "Micro 5", sans-serif;
-	font-size: 35px;
-	padding: 25px;
-	border: 2px solid #02042e;
+	font-size: 26px;
+	box-sizing: border-box;
+	z-index: 25;
+}
+
+.computation label,
+.computation .row {
+	display: grid;
+	grid-template-columns: 1fr 125px;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
 }
 
 input {
+	width: 100%;
+	box-sizing: border-box;
 	color: white;
-	background: #446ac2;
+	background: rgba(18, 43, 102, 0.85);
+	border: 1px solid rgba(180, 205, 255, 0.55);
+	border-radius: 4px;
+	padding: 5px 8px;
+	font-family: "Micro 5", sans-serif;
+	font-size: 22px;
 }
 
-button {
-	color: white;
-	font-family: "Micro 5", sans-serif;
-	border-radius: 10%;
-	background-color: #0c1
+.button-row,
+.computation button {
+	
