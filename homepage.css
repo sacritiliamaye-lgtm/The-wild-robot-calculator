@@ -209,6 +209,18 @@ aside .desc p {
     }
 }
 
+/* BUTTONS AND DECORATIVE LINES */
+.buttons-container {
+    position: absolute;
+    top: 460px;
+    right: 100px;
+    width: 470px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
 /* BUTTON ROW */
 .buttons-row {
     display: flex;
