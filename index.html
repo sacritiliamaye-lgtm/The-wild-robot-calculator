@@ -7,7 +7,7 @@
     <meta name="author" content="Punzalan, Gaydowen">
     <meta name="created" content="March 3, 2025">
     <title>The Wild Robot</title>
-    <link rel="stylesheet" href="./homepage.css">
+    <link rel="stylesheet" href="homepage.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,31 +17,31 @@
 
 <header>
     <div class="logo">
-        <img src="./logo.png" alt="The Wild Robot logo">
+        <img src="./logo.png">
     </div>
     <div class="menu">
-        <img src="./menu.png" alt="Menu icon">
+        <img src="./menu.png">
     </div>
     <div class="link1">
-        <a href="https://www.imdb.com/title/tt29623480/" target="_blank" rel="noopener noreferrer">Info</a>
+        <a href="https://www.imdb.com/title/tt29623480/"> Info </a>
     </div>
     <div class="link2">
-        <a href="https://youtu.be/67vbA5ZJdKQ?si=aIVo9al25ChNGh-4" target="_blank" rel="noopener noreferrer">Trailer</a>
+        <a href="https://youtu.be/67vbA5ZJdKQ?si=aIVo9al25ChNGh-4"> Trailer </a>
     </div>
     <div class="link3">
-        <a href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn" target="_blank" rel="noopener noreferrer">Music</a>
+        <a href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn"> Music </a>
     </div>
 </header>
 
 <aside>
     <div class="video-container">
-        <video id="videoBg" autoplay muted loop playsinline>
+        <video id="videoBg" autoplay muted loop>
             <source src="./BG.mp4" type="video/mp4">
         </video>
     </div>
-
+    
     <audio id="bgMusic" loop>
-        <source src="./bg-music.mp3" type="audio/mpeg">
+        <source src="./BG music.mp3" type="audio/mp3">
     </audio>
 
     <p>The Wild Robot</p>
@@ -49,71 +49,73 @@
     <div class="desc">
         <p>To fly is to fall, to thrive is to be alive</p>
     </div>
-    <div class="Wings1">
-        <img src="./Wings1.png" alt="Wings left">
+    <div class="wing1">
+        <img src="./Wings1.png">
     </div>
-    <div class="Wings2">
-        <img src="./Wings2.png" alt="Wings right">
+    <div class="wing2">
+        <img src="../Images/Wings2.png">
     </div>
- <div class="end">
-        <img src="./end.png" alt="End ornament">
+	
+	<div class="end">
+        <img src="./end.png">
     </div>
 </aside>
-   
 
 <!-- Buttons -->
-<button type="button" class="linkbox1 hover-sound" id="sfxcalc">Calculator</button>
-<button type="button" class="linkbox2 hover-sound" id="sfxsub2">Story</button>
+<button class="linkbox1 hover-sound" id="sfxcalc">Calculator</button>
+<button class="linkbox2 hover-sound" id="sfxsub2">Story</button>
 
 <!-- Audio for hover effect -->
 <audio id="hoverSound">
-    <source src="./calculatorfx.mp3" type="audio/mpeg">
+    <source src="./calculatorfx.mp3" type="audio/mp3">
 </audio>
 
 <footer>
-    <p>&copy; 2025 The Wild Robot. All Rights Reserved.</p>
+ <p> &copy; 2025 The Wild Robot.All Rights Reserved. </p>
 </footer>
 
 <script>
-window.addEventListener("load", function () {
-    const video = document.getElementById("videoBg");
-    if (video) {
-        video.playbackRate = 0.75;
-    }
-});
+window.onload = function() {
+    let video = document.getElementById("videoBg");
+    video.playbackRate = 0.75; //Slows down the video by .75
+}
 
-document.addEventListener("DOMContentLoaded", function () {
-    const music = document.getElementById("bgMusic");
-    if (music) {
-        music.play().catch(() => {
-            document.body.addEventListener("click", () => music.play(), { once: true });
-        });
-    }
+// Ensures background music plays
+document.addEventListener("DOMContentLoaded", function() { //Runs after the html has already loaded
+    let music = document.getElementById("bgMusic");
+
+    music.play().catch(() => { //Tries to play the music automatically if the browser doesn't block it
+        document.body.addEventListener("click", () => music.play(), { once: true });
+        //Plays once the screen is clicked
+    });
 });
 
 let canPlaySound = true;
-const hoverSound = document.getElementById("hoverSound");
+let hoverSound = document.getElementById("hoverSound");
 
+// Apply hover sound effect to both linking buttons
 document.querySelectorAll(".hover-sound").forEach(button => {
-    button.addEventListener("mouseover", function () {
-        if (canPlaySound && hoverSound) {
-            hoverSound.currentTime = 0;
-            hoverSound.play().catch(() => {});
+    button.addEventListener("mouseover", function() {
+        if (canPlaySound) {
+            hoverSound.currentTime = 0; // Restarts the sound
+            hoverSound.play();
 
-            canPlaySound = false;
-            setTimeout(() => {
-                canPlaySound = true;
+            canPlaySound = false; // Disable further plays temporarily
+
+            setTimeout(() => { 
+                canPlaySound = true; // 1 second cooldown
             }, 1000);
         }
     });
 });
 
-document.getElementById("sfxcalc").addEventListener("click", function () {
-    window.location.href = "./subpage1.html";
+// Redirect on click
+document.getElementById("sfxcalc").addEventListener("click", function() {
+    window.location.href = "subpage1.html";
 });
 
-document.getElementById("sfxsub2").addEventListener("click", function () {
-    window.location.href = "./subpage2.html";
+document.getElementById("sfxsub2").addEventListener("click", function() {
+    window.location.href = "subpage2.html"; // Change to actual subpage link
 });
 </script>
 
