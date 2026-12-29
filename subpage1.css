@@ -1,7 +1,16 @@
 * {
     box-sizing: border-box;
 }
-
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('BG.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
 header {
     position: fixed;
     top: 0;
