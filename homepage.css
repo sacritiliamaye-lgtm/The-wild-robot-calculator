@@ -132,21 +132,11 @@ aside .desc p {
 }
 
 .wing1 {
-    position: absolute;
-    top: 8px;
-    left: -25px;
-    right: auto;
-    pointer-events: none;
-    animation: floatAnimation 3s infinite ease-in-out;
+    right: calc(100% - 95px);
 }
 
 .wing2 {
-    position: absolute;
-    top: 8px;
-    right: -25px; 
-    left: auto;
-    pointer-events: none;
-    animation: floatAnimation 3s infinite ease-in-out;
+    left: calc(100% - 95px);
 }
 
 .wing1 img,
