@@ -4,7 +4,7 @@
 
 body {
     margin: 0;
-    padding: 115px 70px 70px 70px;
+    padding: 120px 70px 72px 70px;
     min-height: 100vh;
     background-color: #040e26;
     background-image: url("BG.gif");
@@ -12,6 +12,10 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
     overflow-x: hidden;
 }
 
@@ -104,6 +108,7 @@ header .logo img {
     align-items: center;
     justify-content: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.25s ease;
 }
 
 .popup-image {
@@ -124,14 +129,26 @@ header .logo img {
     margin: 0;
 }
 
-/* Instruction Box (no longer fixed over the calculator) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Instruction Box (normal flow above calculator) */
 .instruc-box {
     background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-    position: relative;
+    position: static;
     width: min(920px, calc(100% - 300px));
     min-height: 210px;
+    height: auto;
     padding: 20px 25px;
-    margin-bottom: 24px;
+    margin: 0;
     border-radius: 10px;
     z-index: 500;
     display: flex;
@@ -166,11 +183,9 @@ header .logo img {
     margin: 0;
 }
 
-/* Main workspace row: Computation + Table */
+/* Computation Box (Givens Container) */
 .computation {
-    position: relative;
-    display: inline-block;
-    vertical-align: top;
+    position: static;
     background: linear-gradient(#0c2e7d, #446ac2);
     border-radius: 20px;
     color: #ffffff;
@@ -178,7 +193,9 @@ header .logo img {
     font-size: 24px;
     padding: 22px 28px;
     border: 2px solid #02042e;
+    width: fit-content;
     min-width: 440px;
+    height: auto;
 }
 
 .computation #input div {
@@ -213,6 +230,7 @@ header .logo img {
     margin-right: 6px;
     cursor: pointer;
     border: 1px solid #5d6887;
+    transition: transform 0.15s ease, background 0.15s ease;
 }
 
 button:hover {
@@ -222,9 +240,7 @@ button:hover {
 
 /* Output Table */
 #tableContainer {
-    display: inline-block;
-    vertical-align: top;
-    margin-left: 36px;
+    position: static;
     padding-bottom: 40px;
 }
 
@@ -295,7 +311,7 @@ footer p {
     margin: 0;
 }
 
-/* Force link color last so nothing overrides it */
+/* Force link color last */
 a,
 a:link,
 a:visited,
