@@ -168,7 +168,7 @@ aside .desc p {
 .Wings1,
 .Wings2 {
     position: absolute;
-    top: 20px;
+    top: 40px;
     margin: 0;
     animation: floatAnimation 3s infinite ease-in-out;
     pointer-events: none;
