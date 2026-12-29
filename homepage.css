@@ -167,12 +167,14 @@ aside .desc p {
 
 .Wings1,
 .wing1 {
+    top: 8px;
     left: -18px;
 }
 
 .Wings2,
 .wing2 {
     right: -18px;
+    top: 8px;
     animation-delay: 0.6s;
 }
 
