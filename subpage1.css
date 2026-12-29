@@ -1,12 +1,22 @@
-- {
-    box-sizing: border-box;
+a,
+a:visited,
+header .link1 a,
+header .link2 a,
+header .link3 a {
+    color: #ffffff;
+    text-decoration: none;
 }
 
 body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background: #040e26 url("./BG.gif")
+    background-color: #040e26;
+    background-image: url("./BG.gif");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 header {
