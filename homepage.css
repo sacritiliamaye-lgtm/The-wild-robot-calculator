@@ -249,12 +249,11 @@ aside .desc p {
 }
 
 .end {
-    position: relative;
+    position: absolute;
+    top: 650px; /* Adjust to move the lines up or down */
+    left: 50%;
+    transform: translateX(-50%);
     width: 500px;
-    max-width: 100%;
-    margin: -15px auto 0;
-    padding: 0;
-    transform: none;
 }
 
 .end img {
