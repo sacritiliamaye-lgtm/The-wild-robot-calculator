@@ -153,9 +153,9 @@ end,
 }
 .end {
     position: fixed !important;
-    top: 70vh;
+    top: calc(100vh - 155px);
+    bottom: auto !important;
     left: auto !important;
-    bottom: 18px !important; 
     right: 90px !important;
     width: 520px !important;
     height: auto !important;
@@ -164,15 +164,13 @@ end,
     pointer-events: none;
     z-index: 25;
 }
+
 .end img {
-    position: static;
-    top: auto;
-    bottom: auto;
-    margin: 0 auto;
-    transform: none;
     display: block;
     max-width: 100%;
-    height: auto;
+    max-height: 95px;
+    width: auto;
+    margin: 0 auto;
 }
 /* Buttons centered beneath <aside> */
 .linkbox1,
