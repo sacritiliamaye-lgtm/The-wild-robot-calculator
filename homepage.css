@@ -221,15 +221,6 @@ aside .desc p {
     gap: 20px;
 }
 
-/* BUTTON ROW */
-.buttons-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 70px;
-    width: 100%;
-}
-
 /* BUTTONS */
 .linkbox1,
 .linkbox2 {
