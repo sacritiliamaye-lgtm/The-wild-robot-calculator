@@ -3,6 +3,12 @@ a {
 	text-decoration: none;
 }
 
+html, body {
+	min-height: 100%;
+	margin: 0;
+	background-color: #040e26;
+}
+
 body {
 	background-image: url('BG.gif');
 	background-size: cover;
@@ -145,122 +151,4 @@ button {
 	color: white;
 	font-family: "Micro 5", sans-serif;
 	border-radius: 10%;
-	background-color: #0c1833;
-	font-size: 32px;
-	cursor: pointer;
-	transition: transform 0.2s ease, background 0.2s ease;
-}
-
-button:hover {
-	transform: scale(1.1);
-	background: #40588f;
-}
-
-th, td {
-	border: 1px solid white;
-	padding: 10px;
-	text-align: center;
-}
-
-#output-container {
-	margin-top: 170px;
-	text-align: center;
-}
-
-table {
-	width: 500px;
-	border-collapse: collapse;
-	margin-top: 420px;
-	margin-left: 600px;
-	position: absolute;
-	background: linear-gradient(#090c30, #2f377d, #b3a6ed);
-	color: white;
-	font-family: "Micro 5", sans-serif;
-	font-size: 24px;
-	padding: 10px;
-}
-
-.instruc-box {
-	background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-	position: fixed;
-	margin-left: 80px;
-	margin-top: 100px;
-	padding: 10px;
-	border-radius: 10px;
-	z-index: 1000;
-	display: flex;
-	align-items: flex-start;
-	justify-content: flex-start;
-	width: 70%;
-	height: 270px;
-	border: 3px solid #09115c;
-}
-
-.instruc-image {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	border-radius: 10px;
-	margin-top: 30px;
-	margin-left: 10px;
-}
-
-.instruc-text {
-	position: relative;
-	color: white;
-	overflow: hidden;
-	font-family: "Micro 5", sans-serif;
-	font-size: 42px;
-	margin-top: 50px;
-	margin-left: 20px;
-}
-
-#asideBox {
-	display: none;
-	position: fixed;
-	right: 20px;
-	top: 120px;
-	width: 250px;
-	height: 500px;
-	background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-	color: white;
-	padding: 20px;
-	border-radius: 10px;
-	font-family: Arial, sans-serif;
-	box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
-	text-align: center;
-	z-index: 100;
-}
-
-#asideBox video {
-	width: 100%;
-	border-radius: 10px;
-	margin-bottom: 10px;
-	z-index: 200;
-}
-
-#asideBox p {
-	font-weight: bold;
-	z-index: 200;
-	font-family: "Micro 5", sans-serif;
-	font-size: 42px;
-}
-
-footer {
-	background: #070d42;
-	width: 100%;
-	height: 40px;
-	position: fixed;
-	bottom: 0;
-	z-index: 400;
-}
-
-footer p {
-	color: white;
-	font-family: 'Bigelow Rules', serif;
-	font-size: 20px;
-	letter-spacing: 3px;
-	text-align: center;
-	line-height: 40px;
-	margin: 0;
-}
+	background-color: #0c1
