@@ -1,0 +1,266 @@
+a{
+	color: white;
+	text-decoration: none;
+}
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+.video-container video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+
+       
+aside {
+    position: relative;
+    z-index: 1;
+    text-align: right;
+    color: #fffbb0;
+    font-size: 	110px;
+    font-weight: bold;
+    padding: 20px;
+	font-family: "Bigelow Rules", serif;
+	font-style: normal;
+	margin-right: 120px;
+	margin-top: 100px;
+	text-shadow: 0 0 20px #ffffe0, 0 0 30px #ffbe4d, 0 0 40px #fafa39;
+    animation: neon 3s infinite alternate;
+	}
+	
+aside .desc{
+	font-family:'Candara Light';
+	font-size: 24px;
+	color: #fffbb0;
+	font-style: normal;
+	margin-right: 20px;
+	margin-top: -100px;
+}
+
+@keyframes neon {
+    from {
+        text-shadow: 0 0 5px #ffffe0, 0 0 10px #ffbe4d, 0 0 15px #fafa39;
+    }
+    to {
+        text-shadow: 0 0 20px #ffffe0, 0 0 30px #ffbe4d, 0 0 40px #fafa39;
+    }
+}
+		
+header {
+   position: fixed;
+   top: 0;
+   left: -1px;
+   width: 100%;
+   height: 100px;
+   background: rgba(255, 255, 255, 0.1); 
+   backdrop-filter: blur(4px); 
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 24px;
+   font-weight: bold;
+   color: white;
+   z-index: 100;
+   border-bottom: .1px solid #5d6887;
+   
+}
+
+.menu{
+	z-index: 200;
+	display: flex;
+	top: -10px;
+	left: 10px;
+	position: absolute
+}
+
+.logo{
+	z-index: 200;
+	display: flex;
+	top: -10px;
+	left: 200px;
+	position: absolute;
+}
+
+.link1{
+	z-index: 200;
+	display: flex;
+	text-align: center;
+	position: absolute;
+	align-items: center;
+	justify-content: center;
+	left: 650px;
+	font-family: 'Microsoft JhengHei Light';
+	letter-spacing: 3px;
+	font-size: 17px;
+	transition: transform 0.3s ease, background 0.3s ease;
+	cursor: pointer;
+}
+
+.link1:hover{
+	transform: scale(1.1);
+}
+
+.link2{
+	z-index: 200;
+	display: flex;
+	text-align: center;
+	position: absolute;
+	align-items: center;
+	justify-content: center;
+	left: 750px;
+	font-family: 'Microsoft JhengHei Light';
+	letter-spacing: 3px;
+	font-size: 17px;
+	transition: transform 0.3s ease, background 0.3s ease;
+	cursor: pointer;
+}
+
+.link2:hover{
+	transform: scale(1.1);
+}
+
+.link3{
+	z-index: 200;
+	display: flex;
+	text-align: center;
+	position: absolute;
+	align-items: center;
+	justify-content: center;
+	left: 870px;
+	font-family: 'Microsoft JhengHei Light';
+	letter-spacing: 3px;
+	font-size: 17px;
+	transition: transform 0.3s ease, background 0.3s ease;
+	cursor: pointer;
+}
+
+.link3:hover{
+	transform: scale(1.1);
+}
+
+.linkbox1{
+	position: absolute;
+	margin-top: -110px;
+	right: 370px;
+	border-radius: 10px;
+	height: 50px; 
+	width: 200px;
+	object-fit: cover;
+	position: relative;
+	border:1px solid #FEFEFE;
+	transition: transform .5s ease, box-shadow .5s ease;
+	position: absolute;
+	top: 570px;
+	background: linear-gradient(#848af5, #0c0d24);
+	z-index: 200;
+	display: flex;
+	position: absolute;
+	font-size: 36px;
+	color: white;
+	text-align: center;
+	justify-content: center;
+	align-items: center;
+	z-index: 300;
+	font-family: 'Gabriola';
+	transition: transform 0.3s ease, background 0.3s ease;
+	cursor: pointer;
+}
+
+.linkbox1:hover{
+	transform: scale(1.1);
+}	
+
+.linkbox2{
+	position: absolute;
+	margin-top: -110px;
+	right: 100px;
+	border-radius: 10px;
+	height: 50px; 
+	width: 200px;
+	object-fit: cover;
+	position: relative;
+	border:1px solid #FEFEFE;
+	transition: transform .5s ease, box-shadow .5s ease;
+	position: absolute;
+	background: linear-gradient(#f58d25, #f5d625);
+	z-index: 200;
+	display: flex;
+	position: absolute;
+	top: 570px;
+	font-size: 36px;
+	color: white;
+	text-align: center;
+	justify-content: center;
+	align-items: center;
+	z-index: 300;
+	font-family: 'Gabriola';
+	transition: transform 0.3s ease, background 0.3s ease;
+	cursor: pointer;
+}
+
+.linkbox2:hover{
+	transform: scale(1.1);
+}	
+.wing1{
+	margin-top: -120px;
+	margin-right: -600px;
+	transform: translate(-50%, -50%);
+    animation: floatAnimation 3s infinite ease-in-out;
+}
+
+@keyframes floatAnimation {
+    0% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+    100% { transform: translate(-50%, -50%) translateY(0px); }
+}
+
+
+.wing2{
+	margin-top: -155px;
+	margin-right: -1640px;
+	transform: translate(-50%, -50%);
+    animation: floatAnimation 3s infinite ease-in-out;
+}
+
+@keyframes floatAnimation {
+    0% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+    100% { transform: translate(-50%, -50%) translateY(0px); }
+}
+
+
+.end{
+	margin-top: -80px;
+	margin-right: -90px;
+
+}
+
+footer{
+	background: #070d42;
+	width: 100%;
+	height: 40px;
+	position: fixed;
+	bottom: 0px;
+	z-index: 400;
+}
+
+footer p{
+	color: white;
+	font-family: 'Bigelow Rules';
+	font-size: 20px;
+	letter-spacing: 3px;
+	text-align: center;
+	justify-content: center;
+	align-items: center;
+}
