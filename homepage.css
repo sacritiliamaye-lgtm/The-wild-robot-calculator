@@ -147,21 +147,34 @@ aside .desc p {
     width: auto;
 }
 
+end,
+.end * {
+    box-sizing: border-box;
+}
+
 .end {
-    position: relative;
-    top: -65px;
-    margin-top: 0;
+    position: fixed;
+    top: auto;
+    left: auto;
+    bottom: 58px;
+    right: 90px;
+    width: 520px;
+    margin: 0;
     transform: none;
     pointer-events: none;
+    z-index: 25;
 }
 
 .end img {
+    position: static;
+    top: auto;
+    bottom: auto;
+    margin: 0 auto;
+    transform: none;
     display: block;
     max-width: 100%;
     height: auto;
-    transform: translateY(-45px);
 }
-
 /* Buttons centered beneath <aside> */
 .linkbox1,
 .linkbox2 {
