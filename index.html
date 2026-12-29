@@ -17,10 +17,10 @@
 
 <header>
     <div class="logo">
-        <img src="../Images/logo.png">
+        <img src="logo.png" alt="Logo">
     </div>
     <div class="menu">
-        <img src="../Images/menu.png">
+        <img src="menu.png" alt="Menu">
     </div>
     <div class="link1">
         <a href="https://www.imdb.com/title/tt29623480/"> Info </a>
@@ -35,13 +35,13 @@
 
 <aside>
     <div class="video-container">
-        <video id="videoBg" autoplay muted loop>
-            <source src="../Images/BG.mp4" type="video/mp4">
+        <video id="videoBg" autoplay muted loop playsinline>
+            <source src="BG.mp4" type="video/mp4">
         </video>
     </div>
     
     <audio id="bgMusic" loop>
-        <source src="../Images/BG music.mp3" type="audio/mp3">
+        <source src="BG%20music.mp3" type="audio/mpeg">
     </audio>
 
     <p>The Wild Robot</p>
@@ -50,14 +50,14 @@
         <p>To fly is to fall, to thrive is to be alive</p>
     </div>
     <div class="Wings1">
-        <img src="../Images/Wings1.png">
+        <img src="Wings1.png" alt="Wings 1">
     </div>
     <div class="Wings2">
-        <img src="../Images/Wings2.png">
+        <img src="Wings2.png" alt="Wings 2">
     </div>
 	
 	<div class="end">
-        <img src="../Images/end.png">
+        <img src="end.png" alt="End">
     </div>
 </aside>
 
@@ -67,26 +67,27 @@
 
 <!-- Audio for hover effect -->
 <audio id="hoverSound">
-    <source src="../Images/calculatorfx.mp3" type="audio/mp3">
+    <source src="calculatorfx.mp3" type="audio/mpeg">
 </audio>
 
 <footer>
- <p> &copy; 2025 The Wild Robot.All Rights Reserved. </p>
+ <p> © 2025 The Wild Robot.All Rights Reserved. </p>
 </footer>
 
 <script>
 window.onload = function() {
     let video = document.getElementById("videoBg");
-    video.playbackRate = 0.75; //Slows down the video by .75
-}
+    if (video) {
+        video.playbackRate = 0.75; // Slows down the video by .75
+    }
+};
 
 // Ensures background music plays
-document.addEventListener("DOMContentLoaded", function() { //Runs after the html has already loaded
+document.addEventListener("DOMContentLoaded", function() {
     let music = document.getElementById("bgMusic");
 
-    music.play().catch(() => { //Tries to play the music automatically if the browser doesn't block it
+    music.play().catch(() => {
         document.body.addEventListener("click", () => music.play(), { once: true });
-        //Plays once the screen is clicked
     });
 });
 
@@ -97,13 +98,13 @@ let hoverSound = document.getElementById("hoverSound");
 document.querySelectorAll(".hover-sound").forEach(button => {
     button.addEventListener("mouseover", function() {
         if (canPlaySound) {
-            hoverSound.currentTime = 0; // Restarts the sound
-            hoverSound.play();
+            hoverSound.currentTime = 0;
+            hoverSound.play().catch(() => {});
 
-            canPlaySound = false; // Disable further plays temporarily
+            canPlaySound = false;
 
-            setTimeout(() => { 
-                canPlaySound = true; // 1 second cooldown
+            setTimeout(() => {
+                canPlaySound = true;
             }, 1000);
         }
     });
@@ -115,7 +116,7 @@ document.getElementById("sfxcalc").addEventListener("click", function() {
 });
 
 document.getElementById("sfxsub2").addEventListener("click", function() {
-    window.location.href = "subpage2.html"; // Change to actual subpage link
+    window.location.href = "subpage2.html";
 });
 </script>
 
