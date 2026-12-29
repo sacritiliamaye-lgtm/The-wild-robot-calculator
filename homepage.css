@@ -154,16 +154,16 @@ aside .desc p {
 /* Wings anchored to left & right of "The Wild Robot" inside <aside> */
 .wing1 {
     position: absolute;
-    top: 15px;
-    left: -110px;
+    top: -15px;
+    left: -200px;
     animation: floatAnimation 3s infinite ease-in-out;
     pointer-events: none;
 }
 
 .wing2 {
     position: absolute;
-    top: 15px;
-    right: -110px;
+    top: -15px;
+    right: -200px;
     animation: floatAnimation 3s infinite ease-in-out;
     pointer-events: none;
 }
