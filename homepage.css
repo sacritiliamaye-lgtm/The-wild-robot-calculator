@@ -102,26 +102,24 @@ header {
     opacity: 0.9;
 }
 
-/* Right-side hero block */
 aside {
     position: relative;
     z-index: 1;
     width: min(560px, 52vw);
     margin-left: auto;
     margin-right: clamp(24px, 5vw, 80px);
-    margin-top: 150px;
-    padding-bottom: 150px;
+    margin-top: 185px;
+    padding-bottom: 120px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
 }
 
-/* Title row with wings flanking "The Wild Robot" */
 aside > p {
     position: relative;
     margin: 0;
-    padding: 0 92px;
+    padding: 0 110px;
     color: #fff5a8;
     font-size: clamp(64px, 7.2vw, 108px);
     line-height: 0.95;
@@ -167,14 +165,17 @@ aside .desc p {
 
 .Wings1,
 .wing1 {
-    top: 8px;
-    left: -18px;
+    top: 6px;
+    left: -26px;
+    right: auto;
+    position: absolute;
 }
 
 .Wings2,
 .wing2 {
-    right: -18px;
-    top: 8px;
+    position: absolute;
+    right: -26px;
+    top: 6px;
     animation-delay: 0.6s;
 }
 
@@ -182,7 +183,7 @@ aside .desc p {
 .Wings2 img,
 .wing1 img,
 .wing2 img {
-    width: clamp(78px, 8.5vw, 128px);
+    width: clamp(72px, 7.5vw, 115px);
     height: auto;
     display: block;
     filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
@@ -201,18 +202,18 @@ aside .desc p {
 .end {
     position: fixed;
     right: clamp(24px, 5vw, 80px);
-    bottom: 54px;
-    width: min(560px, 52vw);
+    bottom: 68px;
+    width: min(520px, 48vw);
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
     pointer-events: none;
-    z-index: 50;
+    z-index: 150;
 }
 
 .end img {
-    max-width: 100%;
-    height: auto;
+    width: auto;
+    max-height: 75px;
     display: block;
     filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
 }
