@@ -18,7 +18,6 @@ a {
     text-decoration: none;
 }
 
-/* Fullscreen background video */
 .video-container {
     position: fixed;
     inset: 0;
@@ -112,7 +111,6 @@ header {
     opacity: 0.9;
 }
 
-/* Right-side hero stack */
 aside {
     position: fixed;
     top: 76px;
@@ -128,7 +126,7 @@ aside {
     z-index: 50;
 }
 
-/* Title row: Wings1 + "The Wild Robot" + Wings2 stay on one line */
+
 aside > p {
     position: relative;
     margin: 0;
@@ -157,12 +155,6 @@ aside > p {
     }
 }
 
-/* Wings flanking the title */
-.Wings1,
-.Wings2,
-.wing1,
-.wing2 {
-    position: static;
 .end {
     position: fixed;
     top: calc(50% + 96px);
@@ -181,4 +173,11 @@ aside > p {
     object-fit: contain;
     display: block;
     filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
+}
+
+.Wings1,
+.Wings2,
+.wing1,
+.wing2 {
+    position: static;
 }
