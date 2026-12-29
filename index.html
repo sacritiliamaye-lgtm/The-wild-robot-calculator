@@ -7,7 +7,7 @@
     <meta name="author" content="Punzalan, Gaydowen">
     <meta name="created" content="March 3, 2025">
     <title>The Wild Robot</title>
-    <link rel="stylesheet" href="../homepage.css">
+    <link rel="stylesheet" href="homepage.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,10 +17,10 @@
 
 <header>
     <div class="logo">
-        <img src="../Images/logo.png">
+        <img src="logo.png" alt="Logo">
     </div>
     <div class="menu">
-        <img src="../Images/menu.png">
+        <img src="menu.png" alt="Menu">
     </div>
     <div class="link1">
         <a href="https://www.imdb.com/title/tt29623480/"> Info </a>
@@ -35,13 +35,13 @@
 
 <aside>
     <div class="video-container">
-        <video id="videoBg" autoplay muted loop>
-            <source src="../Images/BG.mp4" type="video/mp4">
+        <video id="videoBg" autoplay muted loop playsinline>
+            <source src="BG.mp4" type="video/mp4">
         </video>
     </div>
-
+    
     <audio id="bgMusic" loop>
-        <source src="../Images/BG music.mp3" type="audio/mpeg">
+        <source src="BG%20music.mp3" type="audio/mpeg">
     </audio>
 
     <p>The Wild Robot</p>
@@ -49,15 +49,15 @@
     <div class="desc">
         <p>To fly is to fall, to thrive is to be alive</p>
     </div>
-    <div class="wing1">
-        <img src="../Images/Wings1.png">
+    <div class="Wings1">
+        <img src="Wings1.png" alt="Wings 1">
     </div>
-    <div class="wing2">
-        <img src="../Images/Wings2.png">
+    <div class="Wings2">
+        <img src="Wings2.png" alt="Wings 2">
     </div>
-
-    <div class="end">
-        <img src="../Images/end.png">
+	
+	<div class="end">
+        <img src="end.png" alt="End">
     </div>
 </aside>
 
@@ -67,18 +67,20 @@
 
 <!-- Audio for hover effect -->
 <audio id="hoverSound">
-    <source src="../Images/calculatorfx.mp3" type="audio/mpeg">
+    <source src="calculatorfx.mp3" type="audio/mpeg">
 </audio>
 
 <footer>
-    <p> &copy; 2025 The Wild Robot.All Rights Reserved. </p>
+ <p> © 2025 The Wild Robot.All Rights Reserved. </p>
 </footer>
 
 <script>
 window.onload = function() {
     let video = document.getElementById("videoBg");
-    video.playbackRate = 0.75;
-}
+    if (video) {
+        video.playbackRate = 0.75; // Slows down the video by .75
+    }
+};
 
 // Ensures background music plays
 document.addEventListener("DOMContentLoaded", function() {
@@ -97,11 +99,11 @@ document.querySelectorAll(".hover-sound").forEach(button => {
     button.addEventListener("mouseover", function() {
         if (canPlaySound) {
             hoverSound.currentTime = 0;
-            hoverSound.play();
+            hoverSound.play().catch(() => {});
 
             canPlaySound = false;
 
-            setTimeout(() => { 
+            setTimeout(() => {
                 canPlaySound = true;
             }, 1000);
         }
