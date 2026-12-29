@@ -114,10 +114,12 @@ aside .desc {
     font-weight: 600;
     line-height: 1.3;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    animation: neon 3s infinite alternate;
 }
 
 aside .desc p {
     margin: 0;
+    animation: neon 3s infinite alternate;
 }
 
 /* Wings aligned directly to the left and right of the title */
@@ -130,7 +132,7 @@ aside .desc p {
 }
 
 .wing1 {
-    right: calc(100% + 30px);
+    right: calc(100% - 75px);
 }
 
 .wing2 {
