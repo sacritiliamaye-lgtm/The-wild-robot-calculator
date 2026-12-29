@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,91 +14,119 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bigelow+Rules&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <header>
     <div class="logo">
         <img src="logo.png" alt="Logo">
     </div>
+
     <div class="menu">
         <img src="menu.png" alt="Menu">
     </div>
+
     <div class="link1">
-        <a href="https://www.imdb.com/title/tt29623480/"> Info </a>
+        <a href="https://www.imdb.com/title/tt29623480/">Info</a>
     </div>
+
     <div class="link2">
-        <a href="https://youtu.be/67vbA5ZJdKQ?si=aIVo9al25ChNGh-4"> Trailer </a>
+        <a href="https://youtu.be/67vbA5ZJdKQ?si=aIVo9al25ChNGh-4">Trailer</a>
     </div>
+
     <div class="link3">
-        <a href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn"> Music </a>
+        <a href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn">Music</a>
     </div>
 </header>
 
-<aside>
-    <div class="video-container">
-        <video id="videoBg" autoplay muted loop playsinline>
-            <source src="BG.mp4" type="video/mp4">
-        </video>
-    </div>
-    
-    <audio id="bgMusic" loop>
-        <source src="BG%20music.mp3" type="audio/mpeg">
-    </audio>
 
-    <p>The Wild Robot</p>
+<div class="video-container">
+    <video id="videoBg" autoplay muted loop playsinline>
+        <source src="BG.mp4" type="video/mp4">
+    </video>
+</div>
 
-    <div class="desc">
-        <p>To fly is to fall, to thrive is to be alive</p>
-    </div>
+
+<audio id="bgMusic" loop>
+    <source src="BG%20music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="title-container">
+
+    <aside>
+        <p>The Wild Robot</p>
+
+        <div class="desc">
+            <p>To fly is to fall, to thrive is to be alive</p>
+        </div>
+    </aside>
+
     <div class="Wings1">
-        <img src="Wings1.png" alt="Wings 1">
-    </div>
-    <div class="Wings2">
-        <img src="Wings2.png" alt="Wings 2">
+        <img src="Wings1.png" alt="Left Wing">
     </div>
 	
-	<div class="end">
-        <img src="end.png" alt="End">
+    <div class="Wings2">
+        <img src="Wings2.png" alt="Right Wing">
     </div>
-</aside>
 
-<!-- Buttons -->
-<button class="linkbox1 hover-sound" id="sfxcalc">Calculator</button>
-<button class="linkbox2 hover-sound" id="sfxsub2">Story</button>
+</div>
 
-<!-- Audio for hover effect -->
+<div class="end">
+    <img src="end.png" alt="End">
+</div>
+
+<button class="linkbox1 hover-sound" id="sfxcalc">
+    Calculator
+</button>
+
+<button class="linkbox2 hover-sound" id="sfxsub2">
+    Story
+</button>
+
 <audio id="hoverSound">
     <source src="calculatorfx.mp3" type="audio/mpeg">
 </audio>
 
 <footer>
- <p> © 2025 The Wild Robot.All Rights Reserved. </p>
+    <p>© 2025 The Wild Robot. All Rights Reserved.</p>
 </footer>
 
+
 <script>
+
 window.onload = function() {
     let video = document.getElementById("videoBg");
+
     if (video) {
-        video.playbackRate = 0.75; // Slows down the video by .75
+        video.playbackRate = 0.75;
     }
 };
 
-// Ensures background music plays
+
+
 document.addEventListener("DOMContentLoaded", function() {
+
     let music = document.getElementById("bgMusic");
 
     music.play().catch(() => {
-        document.body.addEventListener("click", () => music.play(), { once: true });
+        document.body.addEventListener("click", () => music.play(), {
+            once: true
+        });
     });
+
 });
 
+
+// Hover sound effect
 let canPlaySound = true;
 let hoverSound = document.getElementById("hoverSound");
 
-// Apply hover sound effect to both linking buttons
 document.querySelectorAll(".hover-sound").forEach(button => {
+
     button.addEventListener("mouseover", function() {
+
         if (canPlaySound) {
+
             hoverSound.currentTime = 0;
             hoverSound.play().catch(() => {});
 
@@ -106,11 +135,15 @@ document.querySelectorAll(".hover-sound").forEach(button => {
             setTimeout(() => {
                 canPlaySound = true;
             }, 1000);
+
         }
+
     });
+
 });
 
-// Redirect on click
+
+
 document.getElementById("sfxcalc").addEventListener("click", function() {
     window.location.href = "subpage1.html";
 });
@@ -118,6 +151,7 @@ document.getElementById("sfxcalc").addEventListener("click", function() {
 document.getElementById("sfxsub2").addEventListener("click", function() {
     window.location.href = "subpage2.html";
 });
+
 </script>
 
 </body>
