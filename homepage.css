@@ -209,12 +209,34 @@ aside .desc p {
     }
 }
 
+/* BUTTONS AND DECORATIVE LINES */
+.buttons-container {
+    position: absolute;
+    top: 460px;
+    right: 100px;
+    width: 470px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* BUTTON ROW */
+.buttons-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    width: 100%;
+}
+
 /* BUTTONS */
 .linkbox1,
 .linkbox2 {
-    position: absolute;
-    top: 570px;
-    margin-top: -110px;
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 0;
     border-radius: 10px;
     height: 50px;
     width: 200px;
@@ -234,12 +256,10 @@ aside .desc p {
 }
 
 .linkbox1 {
-    right: 370px;
     background: linear-gradient(#848af5, #0c0d24);
 }
 
 .linkbox2 {
-    right: 100px;
     background: linear-gradient(#f58d25, #f5d625);
 }
 
@@ -248,12 +268,11 @@ aside .desc p {
     transform: scale(1.1);
 }
 
+/* DECORATIVE LINES */
 .end {
-    position: absolute;
-    top: 650px; /* Adjust to move the lines up or down */
-    left: 50%;
-    transform: translateX(-50%);
+    position: relative;
     width: 500px;
+    margin: 0;
 }
 
 .end img {
@@ -261,6 +280,7 @@ aside .desc p {
     width: 100%;
     height: auto;
 }
+
 /* FOOTER */
 footer {
     background: #070d42;
