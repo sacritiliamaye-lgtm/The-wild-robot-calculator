@@ -102,19 +102,22 @@ header {
     opacity: 0.9;
 }
 
+       
 aside {
     position: relative;
     z-index: 1;
-    width: min(560px, 52vw);
-    margin-left: auto;
-    margin-right: clamp(24px, 5vw, 80px);
-    margin-top: 185px;
-    padding-bottom: 120px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
+    text-align: right;
+    color: #fffbb0;
+    font-size: 	110px;
+    font-weight: bold;
+    padding: 20px;
+	font-family: "Bigelow Rules", serif;
+	font-style: normal;
+	margin-right: 120px;
+	margin-top: 100px;
+	text-shadow: 0 0 20px #ffffe0, 0 0 30px #ffbe4d, 0 0 40px #fafa39;
+    animation: neon 3s infinite alternate;
+	}
 
 aside > p {
     position: relative;
@@ -130,8 +133,13 @@ aside > p {
     animation: neon 3s infinite alternate;
 }
 
-aside .desc {
-    margin-top: 14px;
+aside .desc{
+	font-family:'Candara Light';
+	font-size: 24px;
+	color: #fffbb0;
+	font-style: normal;
+	margin-right: 20px;
+	margin-top: -100px;
 }
 
 aside .desc p {
@@ -198,7 +206,6 @@ aside .desc p {
     }
 }
 
-/* Bottom flourish under the buttons */
 .end {
     position: fixed;
     right: clamp(24px, 5vw, 80px);
