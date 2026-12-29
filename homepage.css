@@ -213,7 +213,7 @@ header {
 	transform: scale(1.1);
 }	
 .wing1{
-	margin-top: -120px;
+	margin-top: 0px;
 	margin-right: -600px;
 	transform: translate(-50%, -50%);
     animation: floatAnimation 3s infinite ease-in-out;
@@ -227,7 +227,7 @@ header {
 
 
 .wing2{
-	margin-top: -120px;
+	margin-top: 0px;
 	margin-right: 0px;
 	transform: translate(-50%, -50%);
     animation: floatAnimation 3s infinite ease-in-out;
