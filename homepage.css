@@ -132,11 +132,11 @@ aside .desc p {
 }
 
 .wing1 {
-    right: calc(100% - 30px);
+    right:10px;
 }
 
 .wing2 {
-    left: calc(100% + 10px);
+    left: -100px;
 }
 
 .wing1 img,
