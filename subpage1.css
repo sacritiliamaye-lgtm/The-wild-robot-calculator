@@ -1,24 +1,21 @@
-a,
-a:visited,
-header .link1 a,
-header .link2 a,
-header .link3 a {
-    color: #ffffff;
-    text-decoration: none;
+* {
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 115px 70px 70px 70px;
     min-height: 100vh;
     background-color: #040e26;
-    background-image: url("./BG.gif");
-    background-position: center;
+    background-image: url("BG.gif");
+    background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    overflow-x: hidden;
 }
 
+/* Header */
 header {
     position: fixed;
     top: 0;
@@ -29,10 +26,9 @@ header {
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
-    justify-content: center;
     font-size: 24px;
     font-weight: bold;
-    color: white;
+    color: #ffffff;
     z-index: 100;
     border-bottom: 1px solid #5d6887;
 }
@@ -61,36 +57,19 @@ header .logo img {
     max-height: 76px;
     width: auto;
 }
-.menu {
-    z-index: 200;
-    display: flex;
-    top: 8px;
-    left: 30px;
-    position: absolute;
-    max-height: 84px;
-    width: auto;
-}
 
-.logo {
-    z-index: 200;
-    display: flex;
-    top: 2px;
-    left: 170px;
-    position: absolute;
-    max-height: 84px;
-    width: auto;
-}
 .link1, .link2, .link3 {
     z-index: 200;
     display: flex;
-    text-align: center;
     position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     align-items: center;
     justify-content: center;
     font-family: 'Microsoft JhengHei Light', sans-serif;
     letter-spacing: 3px;
     font-size: 17px;
-    transition: transform 0.3s ease, background 0.3s ease;
+    transition: transform 0.25s ease;
     cursor: pointer;
 }
 
@@ -99,17 +78,14 @@ header .logo img {
 .link3 { left: 56%; }
 
 .link1:hover, .link2:hover, .link3:hover {
-    transform: scale(1.1);
+    transform: translateY(-50%) scale(1.08);
 }
 
 /* Popup */
 .popup-container {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -141,46 +117,34 @@ header .logo img {
 }
 
 .popup-text {
-    color: white;
+    color: #ffffff;
     font-family: "Micro 5", sans-serif;
     font-size: 32px;
     line-height: 1.2;
     margin: 0;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Instruction Box */
+/* Instruction Box (no longer fixed over the calculator) */
 .instruc-box {
     background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-    position: fixed;
-    left: 80px;
-    top: 115px;
-    padding: 25px;
+    position: relative;
+    width: min(920px, calc(100% - 300px));
+    min-height: 210px;
+    padding: 20px 25px;
+    margin-bottom: 24px;
     border-radius: 10px;
     z-index: 500;
     display: flex;
-    align-items: flex-start;
-    gap: 30px;
-    width: 72%;
-    height: 280px;
+    align-items: center;
+    gap: 28px;
     border: 3px solid #09115c;
     cursor: pointer;
 }
 
 .instruc-image {
     flex-shrink: 0;
-    width: 170px;
-    height: 210px;
+    width: 150px;
+    height: 170px;
 }
 
 .instruc-image img {
@@ -195,28 +159,26 @@ header .logo img {
 }
 
 .instruc-text {
-    color: white;
+    color: #ffffff;
     font-family: "Micro 5", sans-serif;
-    font-size: 38px;
+    font-size: 36px;
     line-height: 1.15;
-    margin: 15px 0 0 0;
+    margin: 0;
 }
 
-/* Computation Box (Givens Container) */
+/* Main workspace row: Computation + Table */
 .computation {
-    position: absolute;
-    top: 410px;
-    left: 70px;
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
     background: linear-gradient(#0c2e7d, #446ac2);
     border-radius: 20px;
-    color: white;
+    color: #ffffff;
     font-family: "Micro 5", sans-serif;
     font-size: 24px;
     padding: 22px 28px;
     border: 2px solid #02042e;
-    width: fit-content;
     min-width: 440px;
-    height: auto;
 }
 
 .computation #input div {
@@ -232,7 +194,7 @@ header .logo img {
 }
 
 .computation input {
-    color: white;
+    color: #ffffff;
     background: #446ac2;
     border: 1px solid #9ab4f0;
     padding: 4px 8px;
@@ -241,17 +203,18 @@ header .logo img {
 }
 
 .computation button {
-    color: white;
+    color: #ffffff;
     font-family: "Micro 5", sans-serif;
     border-radius: 8px;
     background-color: #0c1833;
-    font-size: 18px;
+    font-size: 20px;
     padding: 4px 12px;
     margin-top: 8px;
     margin-right: 6px;
     cursor: pointer;
     border: 1px solid #5d6887;
 }
+
 button:hover {
     transform: scale(1.05);
     background: #40588f;
@@ -259,23 +222,23 @@ button:hover {
 
 /* Output Table */
 #tableContainer {
-    position: absolute;
-    top: 420px;
-    left: 630px;
-    padding-bottom: 60px;
+    display: inline-block;
+    vertical-align: top;
+    margin-left: 36px;
+    padding-bottom: 40px;
 }
 
 table {
     width: 500px;
     border-collapse: collapse;
     background: linear-gradient(#090c30, #2f377d, #b3a6ed);
-    color: white;
+    color: #ffffff;
     font-family: "Micro 5", sans-serif;
     font-size: 24px;
 }
 
 th, td {
-    border: 1px solid white;
+    border: 1px solid #ffffff;
     padding: 10px;
     text-align: center;
 }
@@ -285,10 +248,10 @@ th, td {
     display: none;
     position: fixed;
     right: 20px;
-    top: 120px;
+    top: 115px;
     width: 260px;
     background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-    color: white;
+    color: #ffffff;
     padding: 15px;
     border-radius: 10px;
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
@@ -315,7 +278,7 @@ footer {
     background: #070d42;
     width: 100%;
     height: 40px;
-    position: absolute;
+    position: fixed;
     bottom: 0;
     left: 0;
     z-index: 700;
@@ -325,9 +288,20 @@ footer {
 }
 
 footer p {
-    color: white;
+    color: #ffffff;
     font-family: 'Bigelow Rules', cursive;
     font-size: 22px;
     letter-spacing: 3px;
     margin: 0;
+}
+
+/* Force link color last so nothing overrides it */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+header a {
+    color: #ffffff !important;
+    text-decoration: none;
 }
