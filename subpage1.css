@@ -1,6 +1,7 @@
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     padding: 0;
@@ -11,6 +12,7 @@ body {
     background-attachment: fixed;
     min-height: 100vh;
 }
+
 header {
     position: fixed;
     top: 0;
@@ -53,7 +55,6 @@ header .logo img {
     max-height: 76px;
     width: auto;
 }
-
 .menu {
     z-index: 200;
     display: flex;
@@ -245,7 +246,7 @@ header .logo img {
     cursor: pointer;
     border: 1px solid #5d6887;
 }
-button: hover {
+button:hover {
     transform: scale(1.05);
     background: #40588f;
 }
