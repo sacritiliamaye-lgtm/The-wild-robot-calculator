@@ -149,7 +149,7 @@ aside .desc p {
 
 .end {
     position: fixed;
-    bottom: 70px;
+    bottom: 50px;
     right: 90px;
     width: 520px;
     pointer-events: none;
