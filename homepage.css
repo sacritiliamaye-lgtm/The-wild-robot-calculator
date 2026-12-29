@@ -159,42 +159,32 @@ aside {
     position: relative;
 }
 
+.aside {
+    position: relative;
+}
+
 .Wings1,
 .Wings2 {
-    position: relative;
-    display: inline-block;
-    vertical-align: middle;
-    font-size: initial;
+    position: absolute;
+    top: 120px; /* adjust up/down to sit right by "The Wild Robot" */
+    right: 120px;
+    margin: 0;
     animation: floatAnimation 3s infinite ease-in-out;
+    pointer-events: none;
 }
 
 .Wings1 {
-    margin-top: -90px;
-    margin-right: 16px;
+    right: 310px; /* left wing of the pair */
 }
 
 .Wings2 {
-    margin-top: -90px;
-    margin-right: 0;
+    right: 120px; /* right wing of the pair */
 }
 
 .Wings1 img,
 .Wings2 img {
     display: block;
-    max-width: 180px;
-    height: auto;
-}
-
-.end {
-    display: flex;
-    justify-content: flex-end;
-    margin: 16px 0 56px 0;
-}
-
-.end img {
-    display: block;
-    max-width: 520px;
-    width: 100%;
+    width: 180px;
     height: auto;
 }
 
