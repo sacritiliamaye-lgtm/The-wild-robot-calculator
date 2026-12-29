@@ -20,13 +20,21 @@ header {
     border-bottom: 1px solid #5d6887;
 }
 
+header .menu,
+header .logo {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+}
+
 header .menu {
-    top: 16px;
     left: 20px;
 }
 
 header .logo {
-    top: 12px;
     left: 160px;
 }
 
