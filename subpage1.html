@@ -16,15 +16,15 @@
 <body>
 
 <header>
-    <div class="logo"><img src="../Images/logo.png"></div>
-    <div class="menu"><img src="../Images/menu.png"></div>
+    <div class="logo"><img src="logo.png" alt="Logo"></div>
+    <div class="menu"><img src="menu.png" alt="Menu"></div>
     <div class="link1"><a href="index.html">Home</a></div>
     <div class="link2"><a href="subpage2.html">Story</a></div>
     <div class="link3"><a href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn">Music</a></div>
 </header>
 
 <audio id="bgMusic" loop>
-    <source src="../Images/BG1.mp3" type="audio/mp3">
+    <source src="BG1.mp3" type="audio/mpeg">
 </audio>
 
 <div class="computation">
@@ -41,7 +41,7 @@
 </div>
 
 <div class="instruc-box" id="instrucBox" onclick="changeText()">
-    <div class="instruc-image"><img src="../Images/Roz.jpg"></div>
+    <div class="instruc-image"><img src="Roz.jpg" alt="Roz guide"></div>
     <section id="convo">
         <p class="instruc-text" id="text">Tutorial! Click to Proceed</p>
     </section>
@@ -49,7 +49,7 @@
 
 <div class="popup-container" id="popup1">
     <div class="popup-box">
-        <img src="../Images/Roz.png" class="popup-image" alt="Popup Image">
+        <img src="Roz.png" class="popup-image" alt="Popup Image">
         <p class="popup-text">Oh, hello! Huh? Mhm.. mhm.. So... you're trying to fly, huh? Uhm... Okay, I'll try to assess the system—
         give me a second... Okay! I got it, can you please give me these values?</p>
     </div>
@@ -57,16 +57,15 @@
 
 <div id="tableContainer"></div>
 
-
 <aside id="asideBox">
-    <video id="asideVideo" controls>
-        <source src="../Images/aside.mp4" type="video/mp4">
+    <video id="asideVideo" controls playsinline>
+        <source src="aside.mp4" type="video/mp4">
     </video>
     <p>Congratulations! Brighbill is flying! The calculations are successfully processed. Try again with higher heights!</p>
 </aside>
 
 <footer>
- <p>&copy; 2025 The Wild Robot.All Rights Reserved </p>
+ <p>© 2025 The Wild Robot.All Rights Reserved </p>
 </footer>
 
 <script>
@@ -76,20 +75,22 @@ document.addEventListener("DOMContentLoaded", function () {
     let instrucText = document.getElementById("text");
 
     // Array of tutorial texts
-    let tutorialSteps = ["placeholder",
-    "HI! I'm Roz, your guide. Are you confused with the values or need instructions and explanations? Click if yes!",
-    "Yes? If so, keep on reading. So! a is the base of the exponential function, x is the input value that will change. Whereas z is a horizontal shift (it moves the graph left or right).b on the other hand is a vertical shift (it moves the graph up or down). ",
-	"X is a changing variable where its values added to z.",
-    "Therefore creating the equation 𝒚 = 𝒂^(𝒙+𝒛) − 𝒃" ];
+    let tutorialSteps = [
+        "placeholder",
+        "HI! I'm Roz, your guide. Are you confused with the values or need instructions and explanations? Click if yes!",
+        "Yes? If so, keep on reading. So! a is the base of the exponential function, x is the input value that will change. Whereas z is a horizontal shift (it moves the graph left or right). b on the other hand is a vertical shift (it moves the graph up or down).",
+        "X is a changing variable where its values added to z.",
+        "Therefore creating the equation 𝒚 = 𝒂^(𝒙+𝒛) − 𝒃"
+    ];
 
     let currentStep = 0;
-    let isTyping = false; // Prevent multiple clicks while typing
+    let isTyping = false;
 
     // Show Popup upon page loading
     popup1.style.display = "block";
     popup1.addEventListener("click", function (event) {
         if (event.target === this) {
-            this.style.display = "none"; // Hide popup when clicking outside
+            this.style.display = "none";
         }
     });
 
@@ -110,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function typeText(text, element, speed = 50) {
         element.textContent = "";
         let i = 0;
-        isTyping = true; // Doesn't let you skip until text is finished
+        isTyping = true;
 
         function type() {
             if (i < text.length) {
@@ -118,26 +119,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 i++;
                 setTimeout(type, speed);
             } else {
-                isTyping = false; // Lets you go to the next text when the typing is done
+                isTyping = false;
             }
         }
 
         type();
     }
 
-    // Function to change text on click with typing effect
     window.changeText = function () {
-    if (isTyping) return; // Prevent clicks during typing
+        if (isTyping) return;
 
-    currentStep++;
+        currentStep++;
+        if (currentStep >= tutorialSteps.length) {
+            currentStep = 1;
+        }
 
-    // Reset to first message when reaching the end
-    if (currentStep >= tutorialSteps.length) {
-        currentStep = 1;
-    }
-
-    typeText(tutorialSteps[currentStep], instrucText);
-};
+        typeText(tutorialSteps[currentStep], instrucText);
+    };
 
     window.calculateY = function () {
         let a = document.getElementById("input1").value;
@@ -146,7 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let z = document.getElementById("input4").value;
         let b = document.getElementById("input5").value;
 
-        if (!a || !x1 || !x2 || !z || !b) {
+        if (a === "" || x1 === "" || x2 === "" || z === "" || b === "") {
             alert("Please enter valid numbers in all fields.");
             return;
         }
@@ -161,14 +159,13 @@ document.addEventListener("DOMContentLoaded", function () {
         let table = document.createElement("table");
         table.id = "outputTable";
 
-//header computation to row
         let headerRow = table.insertRow();
         headerRow.innerHTML = `
             <th>x</th>
             <th>y = ${a} ^ (x + ${z}) - ${b}</th> 
             <th>Computation</th>
         `;
-//Row for the solved y row
+
         for (let i = 0; i <= range; i++) {
             let y = Math.pow(a, x1 + z) - b;
             let row = table.insertRow();
@@ -181,9 +178,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         clearTable();
-        document.getElementById("tableContainer").appendChild(table); //adds a child element to a parent elemen
-
-        showAside(); // Show aside after table is generated
+        document.getElementById("tableContainer").appendChild(table);
+        showAside();
     };
 
     window.clearTable = function () {
@@ -195,9 +191,6 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 });
 </script>
-
-</script>
-
 
 </body>
 </html>
