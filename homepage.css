@@ -169,6 +169,38 @@ header {
     transform: scale(1.1);
 }
 
+.title-container {
+    position: relative;
+    display: inline-block;
+    float: right;
+    margin-top: 100px;
+    margin-right: 120px;
+}
+
+/* TITLE */
+aside {
+    position: relative;
+    z-index: 1;
+    text-align: right;
+    color: #fffbb0;
+    font-size: 110px;
+    font-weight: bold;
+    padding: 20px;
+    font-family: "Bigelow Rules", serif;
+    margin: 0;
+    text-shadow: 0 0 20px #ffffe0, 0 0 30px #ffbe4d, 0 0 40px #fafa39;
+    animation: neon 3s infinite alternate;
+}
+
+/* DESCRIPTION */
+aside .desc {
+    font-family: 'Candara Light', sans-serif;
+    font-size: 24px;
+    color: #fffbb0;
+    margin-right: 20px;
+    margin-top: -100px;
+}
+
 /* WINGS */
 .Wings1,
 .Wings2 {
@@ -195,13 +227,12 @@ header {
     height: auto;
 }
 
-/* WING ANIMATION */
+/* FLOATING ANIMATION */
 @keyframes floatAnimation {
     0% { transform: translateY(0px); }
     50% { transform: translateY(-20px); }
     100% { transform: translateY(0px); }
 }
-
 /* END IMAGE */
 .end {
     margin-top: -80px;
