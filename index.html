@@ -7,7 +7,9 @@
     <meta name="description" content="A detailed website about The Wild Robot film">
     <meta name="author" content="Punzalan, Gaydowen">
     <meta name="created" content="March 3, 2025">
+
     <title>The Wild Robot</title>
+
     <link rel="stylesheet" href="homepage.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +19,9 @@
 
 <body>
 
+<!-- HEADER -->
 <header>
+
     <div class="logo">
         <img src="logo.png" alt="Logo">
     </div>
@@ -37,9 +41,11 @@
     <div class="link3">
         <a href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn">Music</a>
     </div>
+
 </header>
 
 
+<!-- BACKGROUND VIDEO -->
 <div class="video-container">
     <video id="videoBg" autoplay muted loop playsinline>
         <source src="BG.mp4" type="video/mp4">
@@ -47,69 +53,96 @@
 </div>
 
 
+<!-- BACKGROUND MUSIC -->
 <audio id="bgMusic" loop>
     <source src="BG%20music.mp3" type="audio/mpeg">
 </audio>
 
+
+<!-- TITLE AND WINGS -->
 <div class="title-container">
 
     <aside>
+
         <p>The Wild Robot</p>
 
         <div class="desc">
             <p>To fly is to fall, to thrive is to be alive</p>
         </div>
+
     </aside>
 
     <div class="Wings1">
         <img src="Wings1.png" alt="Left Wing">
     </div>
-	
+
     <div class="Wings2">
         <img src="Wings2.png" alt="Right Wing">
     </div>
+
 </div>
 
-<button class="linkbox1 hover-sound" id="sfxcalc">
-    Calculator
-</button>
 
-<button class="linkbox2 hover-sound" id="sfxsub2">
-    Story
-</button>
-	
-<div class="end">
-    <img src="end.png" alt="End">
+<!-- BUTTONS AND DECORATIVE LINES -->
+<div class="buttons-container">
+
+    <div class="buttons-row">
+
+        <button class="linkbox1 hover-sound" id="sfxcalc">
+            Calculator
+        </button>
+
+        <button class="linkbox2 hover-sound" id="sfxsub2">
+            Story
+        </button>
+
+    </div>
+
+    <div class="end">
+        <img src="end.png" alt="Decorative Lines">
+    </div>
+
 </div>
 
+
+<!-- HOVER SOUND -->
 <audio id="hoverSound">
     <source src="calculatorfx.mp3" type="audio/mpeg">
 </audio>
 
+
+<!-- FOOTER -->
 <footer>
     <p>© 2025 The Wild Robot. All Rights Reserved.</p>
 </footer>
 
+
+<!-- JAVASCRIPT -->
 <script>
 
+// Background video speed
 window.onload = function() {
+
     let video = document.getElementById("videoBg");
 
     if (video) {
         video.playbackRate = 0.75;
     }
+
 };
 
 
-
+// Background music
 document.addEventListener("DOMContentLoaded", function() {
 
     let music = document.getElementById("bgMusic");
 
     music.play().catch(() => {
+
         document.body.addEventListener("click", () => music.play(), {
             once: true
         });
+
     });
 
 });
@@ -141,13 +174,19 @@ document.querySelectorAll(".hover-sound").forEach(button => {
 });
 
 
-
+// Calculator button navigation
 document.getElementById("sfxcalc").addEventListener("click", function() {
+
     window.location.href = "subpage1.html";
+
 });
 
+
+// Story button navigation
 document.getElementById("sfxsub2").addEventListener("click", function() {
+
     window.location.href = "subpage2.html";
+
 });
 
 </script>
