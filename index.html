@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,7 @@
     <meta name="created" content="March 3, 2025">
 
     <title>The Wild Robot</title>
-    <link rel="stylesheet" href="../homepage.css">
+    <link rel="stylesheet" href="homepage.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,85 +19,79 @@
 
 <!-- HEADER -->
 <header>
-    <div class="logo">
-        <img src="../Images/logo.png" alt="Logo">
+    <div class="header-left">
+        <div class="menu">
+            <img src="menu.png" alt="Menu">
+        </div>
+
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
     </div>
 
-    <div class="menu">
-        <img src="../Images/menu.png" alt="Menu">
-    </div>
-
-    <div class="link1">
-        <a href="https://www.imdb.com/title/tt29623480/">Info</a>
-    </div>
-
-    <div class="link2">
-        <a href="https://youtu.be/67vbA5ZJdKQ?si=aIVo9al25ChNGh-4">Trailer</a>
-    </div>
-
-    <div class="link3">
-        <a href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn">Music</a>
-    </div>
+    <nav class="nav-links" aria-label="Primary navigation">
+        <a class="link1" href="https://www.imdb.com/title/tt29623480/">Info</a>
+        <a class="link2" href="https://youtu.be/67vbA5ZJdKQ?si=aIVo9al25ChNGh-4">Trailer</a>
+        <a class="link3" href="https://youtu.be/Mnk4dLa99l4?si=rMFjElSBRlSclfOn">Music</a>
+    </nav>
 </header>
 
 <!-- BACKGROUND VIDEO -->
 <div class="video-container">
     <video id="videoBg" autoplay muted loop playsinline>
-        <source src="../Images/BG.mp4" type="video/mp4">
+        <source src="BG.mp4" type="video/mp4">
     </video>
 </div>
 
 <!-- BACKGROUND MUSIC -->
 <audio id="bgMusic" loop>
-    <source src="../Images/BG music.mp3" type="audio/mpeg">
+    <source src="BG music.mp3" type="audio/mpeg">
 </audio>
 
 <!-- RIGHT SIDE CONTENT -->
 <main class="hero-content">
+    <aside class="hero-stack">
 
-    <!-- TITLE AND WINGS -->
-    <div class="title-row">
+        <!-- TITLE AND WINGS -->
+        <div class="title-row">
+            <div class="wing1">
+                <img src="Wings1.png" alt="Left Wing">
+            </div>
 
-        <div class="wing1">
-            <img src="../Images/Wings1.png" alt="Left Wing">
+            <h1>The Wild Robot</h1>
+
+            <div class="wing2">
+                <img src="Wings2.png" alt="Right Wing">
+            </div>
         </div>
 
-        <h1>The Wild Robot</h1>
-
-        <div class="wing2">
-            <img src="../Images/Wings2.png" alt="Right Wing">
+        <!-- DESCRIPTION -->
+        <div class="desc">
+            <p>To fly is to fall, to thrive is to be alive</p>
         </div>
 
-    </div>
+        <!-- BUTTONS -->
+        <div class="buttons-row">
+            <button type="button" class="linkbox1 hover-sound" id="sfxcalc">
+                Calculator
+            </button>
 
-    <!-- DESCRIPTION -->
-    <div class="desc">
-        <p>To fly is to fall, to thrive is to be alive</p>
-    </div>
+            <button type="button" class="linkbox2 hover-sound" id="sfxsub2">
+                Story
+            </button>
+        </div>
 
-    <!-- BUTTONS -->
-    <div class="buttons-row">
+        <!-- DECORATIVE LINES -->
+        <div class="end">
+            <img src="end.png" alt="Decorative Lines">
+        </div>
 
-        <button class="linkbox1 hover-sound" id="sfxcalc">
-            Calculator
-        </button>
-
-        <button class="linkbox2 hover-sound" id="sfxsub2">
-            Story
-        </button>
-
-    </div>
-
-    <!-- DECORATIVE LINES -->
-    <div class="end">
-        <img src="../Images/end.png" alt="Decorative Lines">
-    </div>
-
+    </aside>
 </main>
 
 <!-- HOVER SOUND -->
 <audio id="hoverSound">
-    <source src="../Images/calculatorfx.mp3" type="audio/mpeg">
+    <source src="calculatorfx.mp3" type="audio/mpeg">
 </audio>
 
 <!-- FOOTER -->
@@ -107,37 +100,36 @@
 </footer>
 
 <script>
-window.onload = function() {
-    let video = document.getElementById("videoBg");
-
+window.addEventListener("load", function () {
+    const video = document.getElementById("videoBg");
     if (video) {
         video.playbackRate = 0.75;
     }
-};
+});
 
 // Background music
-document.addEventListener("DOMContentLoaded", function() {
-    let music = document.getElementById("bgMusic");
+document.addEventListener("DOMContentLoaded", function () {
+    const music = document.getElementById("bgMusic");
+    if (!music) return;
 
     music.play().catch(() => {
-        document.body.addEventListener("click", () => music.play(), {
-            once: true
-        });
+        document.body.addEventListener("click", () => {
+            music.play().catch(() => {});
+        }, { once: true });
     });
 });
 
 // Hover sound effect
 let canPlaySound = true;
-let hoverSound = document.getElementById("hoverSound");
+const hoverSound = document.getElementById("hoverSound");
 
 document.querySelectorAll(".hover-sound").forEach(button => {
-    button.addEventListener("mouseover", function() {
-        if (canPlaySound) {
+    button.addEventListener("mouseover", function () {
+        if (canPlaySound && hoverSound) {
             hoverSound.currentTime = 0;
             hoverSound.play().catch(() => {});
 
             canPlaySound = false;
-
             setTimeout(() => {
                 canPlaySound = true;
             }, 1000);
@@ -146,11 +138,11 @@ document.querySelectorAll(".hover-sound").forEach(button => {
 });
 
 // Button navigation
-document.getElementById("sfxcalc").addEventListener("click", function() {
+document.getElementById("sfxcalc").addEventListener("click", function () {
     window.location.href = "subpage1.html";
 });
 
-document.getElementById("sfxsub2").addEventListener("click", function() {
+document.getElementById("sfxsub2").addEventListener("click", function () {
     window.location.href = "subpage2.html";
 });
 </script>
