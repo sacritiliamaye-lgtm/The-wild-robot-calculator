@@ -10,13 +10,12 @@ a {
 body {
     margin: 0;
     padding: 0;
-    background-image: url('../Images/BG.gif');
+    background-image: url('./BG.gif');
     background-size: cover; 
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
     min-height: 100vh;
-    background-image: url('BG.gif');
 }
 
 header {
