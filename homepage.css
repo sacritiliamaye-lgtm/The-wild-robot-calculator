@@ -132,6 +132,7 @@ aside > p {
     margin: 0;
     line-height: 1;
     white-space: nowrap;
+    animation: neon 3s infinite alternate;
 }
 
 aside .desc {
@@ -153,16 +154,16 @@ aside .desc p {
 /* Wings anchored to left & right of "The Wild Robot" inside <aside> */
 .wing1 {
     position: absolute;
-    top: 8px;
-    left: -95px;
+    top: 15px;
+    left: -110px;
     animation: floatAnimation 3s infinite ease-in-out;
     pointer-events: none;
 }
 
 .wing2 {
     position: absolute;
-    top: 8px;
-    right: -95px;
+    top: 15px;
+    right: -110px;
     animation: floatAnimation 3s infinite ease-in-out;
     pointer-events: none;
 }
