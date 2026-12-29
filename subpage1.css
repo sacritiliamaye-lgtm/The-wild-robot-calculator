@@ -39,7 +39,7 @@ header {
 .menu {
     z-index: 200;
     display: flex;
-    top: 25px;
+    top: 0px;
     left: 30px;
     position: absolute;
 }
@@ -47,7 +47,7 @@ header {
 .logo {
     z-index: 200;
     display: flex;
-    top: 10px;
+    top: 0px;
     left: 170px;
     position: absolute;
 }
