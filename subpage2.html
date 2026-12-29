@@ -14,8 +14,8 @@
     </head>
     <body>
         <header>
-            <div class="menu"><img src="../Images/menu.png"></div>
-            <div class="logo"><img src="../Images/logo.png"></div>
+            <div class="menu"><img src="menu.png" alt="Menu"></div>
+            <div class="logo"><img src="logo.png" alt="Logo"></div>
             <div class="link1"><a href="index.html">Home</a></div>
             <div class="link2"><a href="subpage1.html">Calculator</a></div>
             <div class="link3"><a href="https://youtu.be/bqEOFb_SWhM?si=EZ8mQqVNl9jiy0XI">Music</a></div>
@@ -23,44 +23,44 @@
 
         <aside>
             <div class="backgroundvideo">
-            <video id="bgvid" autoplay muted loop>
-                <source src="../Images/s2_bg.mp4" type="video/mp4">
-            </video>
+                <video id="bgvid" autoplay muted loop playsinline>
+                    <source src="s2_bg.mp4" type="video/mp4">
+                </video>
             </div>
         
-            <audio id="bgMusic" loop >
-                <source src="../Images/s2_muse.mp3" type="audio/mp3">
+            <audio id="bgMusic" loop>
+                <source src="s2_muse.mp3" type="audio/mpeg">
             </audio>
         </aside>
 
         <section>
             <article class="event1">
-                <img src="../Images/1st.jpg">
+                <img src="1st.jpg" alt="Story event 1">
                 <p>A newly manufactured robot named Roz finds herself alone and stranded on an island. She learns to adapt to her new environment, becomes a mother figure, and makes friends with all of the animals around her, changing their lives for the better. Roz finds an egg that hatches, and begins taking care of a baby gosling. When she turns to the geese for help, they help her to name him Brightbill. When winter comes, Brightbill flies south with the other geese, and Roz helps the other animals survive the cold.</p>
             </article>
             <article class="event2">
-                <img src="../Images/2nd.jpg">
+                <img src="2nd.jpg" alt="Story event 2">
                 <p>When Brightbill returns, he tells Roz that he found the factory where she was manufactured. Soon after, the combat robots, or RECOS, arrive on an airship to find Roz and take her away. All of the animals help keep Roz safe and prevent her from being taken. Together they are able to get rid of all of the combat robots, but Roz loses her limbs and is very hurt.</p>
             </article>
             <article class="event3">
-                <img src="../Images/3rd.jpg">
+                <img src="3rd.jpg" alt="Story event 3">
                 <p>Roz realizes that the RECOS will return and that she is putting all of her loved ones in danger. She tells the animals to help her get on the ship. She will return to the factory, get the necessary repairs, and return to them as soon as she can.</p>
             </article>
         </section>
-        <footer><p>&copy; 2025 The Wild Robot.All Rights Reserved </p></footer>
+        <footer><p>© 2025 The Wild Robot.All Rights Reserved </p></footer>
         <script>
-
             window.onload = function() {
-            let video = document.getElementById("bgvid");
-            video.playbackRate = 0.75; //Slows down the video by .75
-            }
+                let video = document.getElementById("bgvid");
+                if (video) {
+                    video.playbackRate = 0.75; // Slows down the video by .75
+                }
+            };
 
-            document.addEventListener("DOMContentLoaded", function() { //Runs after the html has already loaded
-                 let music = document.getElementById("bgMusic");
+            document.addEventListener("DOMContentLoaded", function() {
+                let music = document.getElementById("bgMusic");
 
-            music.play().catch(() => { //Tries to play the music automatically if the browser doesn't block it
-                document.body.addEventListener("click", () => music.play(), { once: true });
-                //Plays once the screen is clicked
+                music.play().catch(() => {
+                    document.body.addEventListener("click", () => music.play(), { once: true });
                 });
             });
         </script>
