@@ -6,7 +6,7 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background: #040e26 url("./BG.gif")
+    background: #040e26 url("./BG.gif") center / cover no-repeat fixed;
 }
 
 header {
@@ -51,25 +51,7 @@ header .logo img {
     max-height: 76px;
     width: auto;
 }
-.menu {
-    z-index: 200;
-    display: flex;
-    top: 8px;
-    left: 30px;
-    position: absolute;
-    max-height: 84px;
-    width: auto;
-}
 
-.logo {
-    z-index: 200;
-    display: flex;
-    top: 2px;
-    left: 170px;
-    position: absolute;
-    max-height: 84px;
-    width: auto;
-}
 .link1, .link2, .link3 {
     z-index: 200;
     display: flex;
@@ -242,6 +224,7 @@ header .logo img {
     cursor: pointer;
     border: 1px solid #5d6887;
 }
+
 button:hover {
     transform: scale(1.05);
     background: #40588f;
