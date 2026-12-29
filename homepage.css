@@ -5,7 +5,6 @@
 body {
     margin: 0;
     padding: 0;
-    min-height: 100vh;
     overflow: hidden;
     background: #070d42;
 }
@@ -18,196 +17,242 @@ a {
 /* Background Video */
 .video-container {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     z-index: -1;
 }
 
 .video-container video {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
     object-fit: cover;
 }
 
-/* Header */
+/* Top Header */
 header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 82px;
-    background: rgba(18, 24, 46, 0.45);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    height: 85px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
-    padding: 0 28px;
-    gap: 36px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
     z-index: 100;
-    border-bottom: 1px solid rgba(93, 104, 135, 0.55);
+    border-bottom: 1px solid #5d6887;
 }
 
-.menu,
-.logo,
+.menu {
+    position: absolute;
+    top: 50%;
+    left: 25px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 200;
+}
+
+.logo {
+    position: absolute;
+    top: 50%;
+    left: 170px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 200;
+}
+
 .link1,
 .link2,
 .link3 {
-    position: static;
-    transform: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
-    color: white;
+    justify-content: center;
     font-family: 'Microsoft JhengHei Light', sans-serif;
-    font-size: 16px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    font-size: 17px;
+    transition: transform 0.3s ease;
     cursor: pointer;
-    transition: transform 0.25s ease;
+    z-index: 200;
 }
 
 .link1 {
-    margin-left: auto;
+    left: 44%;
+}
+
+.link2 {
+    left: 52%;
+}
+
+.link3 {
+    left: 61%;
 }
 
 .link1:hover,
 .link2:hover,
 .link3:hover {
-    transform: scale(1.08);
+    transform: translateY(-50%) scale(1.1);
 }
 
-/* Right-side stack: Title row, tagline, buttons, flourishes */
+/* Right-Side Hero Block */
 aside {
     position: fixed;
-    right: 48px;
-    top: 25%;
-    width: min(540px, 48vw);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    z-index: 20;
+    top: 230px;
+    right: 95px;
+    width: 470px;
+    z-index: 10;
+    text-align: center;
     color: #fffbb0;
-    font-family: "Bigelow Rules", serif;
-    font-size: clamp(64px, 7.2vw, 104px);
+    font-size: 98px;
     font-weight: bold;
-    line-height: 0.95;
-    text-shadow: 0 0 16px #ffffe0, 0 0 28px #ffbe4d, 0 0 42px #fafa39;
+    font-family: "Bigelow Rules", serif;
+    font-style: normal;
+    text-shadow: 0 0 20px #ffffe0, 0 0 30px #ffbe4d, 0 0 40px #fafa39;
     animation: neon 3s infinite alternate;
 }
 
+aside > p {
+    margin: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
 aside .desc {
-    margin-top: 14px;
+    margin-top: 12px;
     font-family: 'Candara Light', 'Candara', sans-serif;
-    font-size: clamp(16px, 1.5vw, 22px);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: 0.4px;
+    font-size: 21px;
+    font-weight: 600;
+    color: #fffbb0;
+    font-style: normal;
     text-align: center;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     animation: none;
 }
 
-/* Wings locked to the sides of the title */
-.wing1,
-.wing2 {
-    position: fixed;
-    top: 28%;
-    z-index: 25;
-    pointer-events: none;
-    animation: floatAnimation 3s infinite ease-in-out;
+aside .desc p {
+    margin: 0;
 }
 
+/* Wings anchored to left & right of "The Wild Robot" inside <aside> */
 .wing1 {
-    right: calc(48px + min(540px, 48vw) - 18px);
+    position: absolute;
+    top: 8px;
+    left: -95px;
+    animation: floatAnimation 3s infinite ease-in-out;
+    pointer-events: none;
 }
 
 .wing2 {
-    right: 12px;
+    position: absolute;
+    top: 8px;
+    right: -95px;
+    animation: floatAnimation 3s infinite ease-in-out;
+    pointer-events: none;
 }
 
-/* Buttons row cleanly BELOW the tagline */
-.linkbox1,
-.linkbox2 {
-    position: fixed;
-    top: calc(25% + 225px);
-    width: 195px;
-    height: 48px;
-    border-radius: 10px;
-    border: 1.5px solid #fefefe;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Gabriola', serif;
-    font-size: 32px;
-    color: white;
-    cursor: pointer;
-    z-index: 30;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.linkbox1 {
-    right: calc(48px + min(540px, 48vw) / 2 + 16px);
-    background: linear-gradient(180deg, #6f77e8 0%, #101233 100%);
-}
-
-.linkbox2 {
-    right: calc(48px + min(540px, 48vw) / 2 - 211px);
-    background: linear-gradient(180deg, #f59a25 0%, #f5d625 100%);
-}
-
-.linkbox1:hover,
-.linkbox2:hover {
-    transform: scale(1.06);
-}
-
-/* Flourishes below the buttons */
+/* Decorative flourish below the buttons */
 .end {
-    position: fixed;
-    top: calc(25% + 292px);
-    right: 48px;
-    width: min(540px, 48vw);
-    display: flex;
-    justify-content: space-between;
-    z-index: 20;
+    position: absolute;
+    top: 225px;
+    left: 50%;
+    transform: translateX(-50%);
     pointer-events: none;
 }
 
 @keyframes neon {
     from {
-        text-shadow: 0 0 8px #ffffe0, 0 0 16px #ffbe4d, 0 0 24px #fafa39;
+        text-shadow: 0 0 5px #ffffe0, 0 0 10px #ffbe4d, 0 0 15px #fafa39;
     }
     to {
-        text-shadow: 0 0 20px #ffffe0, 0 0 34px #ffbe4d, 0 0 48px #fafa39;
+        text-shadow: 0 0 20px #ffffe0, 0 0 30px #ffbe4d, 0 0 40px #fafa39;
     }
 }
 
 @keyframes floatAnimation {
-    0%, 100% {
+    0% {
         transform: translateY(0px);
     }
     50% {
-        transform: translateY(-10px);
+        transform: translateY(-14px);
     }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Buttons positioned directly below .desc */
+.linkbox1,
+.linkbox2 {
+    position: fixed;
+    top: 405px;
+    height: 50px;
+    width: 195px;
+    border-radius: 10px;
+    border: 1.5px solid #FEFEFE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    color: white;
+    font-family: 'Gabriola', serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    z-index: 300;
+}
+
+.linkbox1 {
+    right: 345px;
+    background: linear-gradient(#848af5, #0c0d24);
+}
+
+.linkbox2 {
+    right: 110px;
+    background: linear-gradient(#f58d25, #f5d625);
+}
+
+.linkbox1:hover,
+.linkbox2:hover {
+    transform: scale(1.08);
 }
 
 /* Footer */
 footer {
+    background: #070d42;
+    width: 100%;
+    height: 38px;
     position: fixed;
     bottom: 0;
     left: 0;
-    width: 100%;
-    height: 36px;
-    background: #070d42;
+    z-index: 400;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 400;
 }
 
 footer p {
     margin: 0;
     color: white;
     font-family: 'Bigelow Rules', serif;
-    font-size: 18px;
-    letter-spacing: 2px;
+    font-size: 19px;
+    letter-spacing: 3px;
+    text-align: center;
     line-height: 1;
 }
