@@ -151,6 +151,7 @@ aside .desc p {
 .end {
     margin-top: 20px;
     pointer-events: none;
+    transform: translateY(-45px);
 }
 
 .end img {
@@ -158,6 +159,7 @@ aside .desc p {
     max-width: 100%;
     height: auto;
     margin-top: 20px;
+    transform: translateY(-45px);
 }
 
 /* Buttons centered beneath <aside> */
