@@ -148,12 +148,12 @@ aside .desc p {
 }
 
 .end {
-    position: fixed;
-    bottom: 50px;
-    right: 90px;
-    width: 520px;
+    position: relative;
+    top: -35px;
+    margin-top: 0;
+    transform: none;
     pointer-events: none;
-    z-index: 25;
+}
 
 .end img {
     display: block;
