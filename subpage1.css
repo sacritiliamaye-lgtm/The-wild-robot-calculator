@@ -183,11 +183,11 @@ header {
     border-radius: 20px;
     color: white;
     font-family: "Micro 5", sans-serif;
-    font-size: 32px;
-    padding: 25px 32px;
+    font-size: 24px;
+    padding: 22px 28px;
     border: 2px solid #02042e;
     width: fit-content;
-    min-width: 520px;
+    min-width: 440px;
     height: auto;
 }
 
@@ -195,37 +195,36 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 10px;
+    gap: 16px;
+    margin-bottom: 8px;
 }
 
 .computation label {
     white-space: nowrap;
 }
 
-input {
+.computation input {
     color: white;
     background: #446ac2;
     border: 1px solid #9ab4f0;
     padding: 4px 8px;
-    width: 170px;
-    font-size: 18px;
+    width: 150px;
+    font-size: 16px;
 }
 
-button {
+.computation button {
     color: white;
     font-family: "Micro 5", sans-serif;
     border-radius: 8px;
     background-color: #0c1833;
-    font-size: 30px;
+    font-size: 22px;
     padding: 4px 12px;
     margin-top: 8px;
     margin-right: 6px;
     cursor: pointer;
     border: 1px solid #5d6887;
 }
-
-button:hover {
+button: hover {
     transform: scale(1.05);
     background: #40588f;
 }
