@@ -151,7 +151,7 @@ end,
 .end * {
     box-sizing: border-box;
 }
-
+.end{
 position: fixed;
     top: auto ;
     left: auto;
