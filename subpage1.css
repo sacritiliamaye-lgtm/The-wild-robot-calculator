@@ -2,25 +2,9 @@
     box-sizing: border-box;
 }
 
-a {
-    color: white;
-    text-decoration: none;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    background-image: url('BG.gif');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    min-height: 100vh;
-}
-
 header {
     position: fixed;
-    top: -20px;
+    top: 0;
     left: 0;
     width: 100%;
     height: 100px;
@@ -36,6 +20,30 @@ header {
     border-bottom: 1px solid #5d6887;
 }
 
+header .menu {
+    position: absolute;
+    top: 4px;
+    left: 20px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+}
+
+header .logo {
+    position: absolute;
+    top: 0;
+    left: 160px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+}
+
+header .menu img,
+header .logo img {
+    display: block;
+    max-height: 76px;
+    width: auto;
+}
 .menu {
     z-index: 200;
     display: flex;
@@ -53,22 +61,6 @@ header {
     left: 170px;
     position: absolute;
     max-height: 84px;
-    width: auto;
-}
-header .menu {
-    top: -12px;
-    left: 20px;
-}
-
-header .logo {
-    top: -16px;
-    left: 160px;
-}
-
-header .menu img,
-header .logo img {
-    display: block;
-    max-height: 80px;
     width: auto;
 }
 .link1, .link2, .link3 {
