@@ -55,7 +55,22 @@ header {
     max-height: 84px;
     width: auto;
 }
+header .menu {
+    top: -12px;
+    left: 20px;
+}
 
+header .logo {
+    top: -16px;
+    left: 160px;
+}
+
+header .menu img,
+header .logo img {
+    display: block;
+    max-height: 80px;
+    width: auto;
+}
 .link1, .link2, .link3 {
     z-index: 200;
     display: flex;
