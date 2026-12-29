@@ -163,3 +163,22 @@ aside > p {
 .wing1,
 .wing2 {
     position: static;
+.end {
+    position: fixed;
+    top: calc(50% + 96px);
+    right: 4vw;
+    width: 47vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 120;
+}
+
+.end img {
+    width: 100%;
+    max-height: 118px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
+}
