@@ -153,7 +153,7 @@ end,
 }
 .end {
     position: fixed !important;
-    top: auto !important;
+    top: 80vh;
     left: auto !important;
     bottom: 18px !important; 
     right: 90px !important;
