@@ -106,12 +106,15 @@ header {
 /* TITLE CONTAINER */
 .title-container {
     position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: fit-content;
-    margin-top: 210px;
-    margin-right: 150px;
+    max-width: calc(100% - 40px);
     margin-left: auto;
-    transform: translateY(-30px);
+    margin-right: 150px;
+    margin-top: 0;
+    transform: translateY(170px);
 }
 
 /* TITLE */
@@ -245,16 +248,13 @@ aside .desc p {
     transform: scale(1.1);
 }
 
-/* END IMAGE */
 .end {
-    position: absolute;
-    top: 20%;
-    left: 100%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 200px;
-    margin: 10px 0 0 0;
-    z-index: 1;
+    position: relative;
+    width: 500px;
+    max-width: 100%;
+    margin: -15px auto 0;
+    padding: 0;
+    transform: none;
 }
 
 .end img {
