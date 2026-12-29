@@ -133,18 +133,16 @@ aside .desc p {
 
 .wing1 {
     position: absolute;
-    top: 8px;
-    left: -25px;   /* pulls left wing inward right next to "T" */
-    right: auto;
+    top: 10px;
+    right: calc(100% - 75px);
     pointer-events: none;
     animation: floatAnimation 3s infinite ease-in-out;
 }
 
 .wing2 {
     position: absolute;
-    top: 8px;
-    right: -25px;  /* pulls right wing inward right next to "t" */
-    left: auto;
+    top: 10px;
+    left: calc(100% - 75px);
     pointer-events: none;
     animation: floatAnimation 3s infinite ease-in-out;
 }
