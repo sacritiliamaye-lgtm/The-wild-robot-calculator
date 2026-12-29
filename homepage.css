@@ -151,18 +151,18 @@ end,
 .end * {
     box-sizing: border-box;
 }
-.end{
-position: fixed;
-    top: auto ;
-    left: auto;
-    bottom: 40px;
-    right: 90px;
-    width: 520px;
-    margin: 0;
-    transform: none;
+.end {
+    position: fixed !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: 40px !important;   /* lower = smaller px, higher = larger px */
+    right: 90px !important;
+    width: 520px !important;
+    margin: 0 !important;
+    transform: none !important;
     pointer-events: none;
     z-index: 25;
-
+}
 .end img {
     position: static;
     top: auto;
