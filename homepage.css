@@ -155,9 +155,10 @@ end,
     position: fixed !important;
     top: auto !important;
     left: auto !important;
-    bottom: 40px !important;   /* lower = smaller px, higher = larger px */
+    bottom: 18px !important; 
     right: 90px !important;
     width: 520px !important;
+    height: auto !important;
     margin: 0 !important;
     transform: none !important;
     pointer-events: none;
