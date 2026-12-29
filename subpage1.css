@@ -10,15 +10,26 @@ html, body {
 }
 
 body {
-	background-image: url('BG.gif');
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	background-attachment: fixed;
-	padding: 118px 0 64px;
+	position: relative;
+	padding: 106px 0 64px;
 	color: white;
 	box-sizing: border-box;
 	overflow-x: hidden;
+}
+
+/* Background GIF */
+.bg-gif-container {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.bg-gif-container img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
 }
 
 /* Header */
@@ -28,45 +39,61 @@ header {
 	left: 0;
 	width: 100%;
 	height: 82px;
-	padding: 0 32px;
+	padding: 0 28px;
 	box-sizing: border-box;
 	background: rgba(14, 38, 66, 0.72);
 	backdrop-filter: blur(6px);
 	display: flex;
 	align-items: center;
-	gap: 28px;
-	color: white;
+	gap: 36px;
 	z-index: 200;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.menu,
-.logo {
-	position: static;
+.menu {
+	order: 1;
 	display: flex;
 	align-items: center;
 	flex-shrink: 0;
 }
 
-.nav-links {
+.logo {
+	order: 2;
 	display: flex;
 	align-items: center;
-	gap: 44px;
-	margin-left: 14%;
+	flex-shrink: 0;
+}
+
+.logo img,
+.menu img {
+	display: block;
+	max-height: 62px;
+	width: auto;
 }
 
 .link1,
 .link2,
 .link3 {
-	position: static;
 	display: inline-flex;
 	align-items: center;
-	justify-content: center;
 	font-family: 'Microsoft JhengHei Light', sans-serif;
 	letter-spacing: 2px;
 	font-size: 18px;
 	transition: transform 0.25s ease, opacity 0.25s ease;
 	cursor: pointer;
+}
+
+.link1 {
+	order: 3;
+	margin-left: 14%;
+}
+
+.link2 {
+	order: 4;
+}
+
+.link3 {
+	order: 5;
 }
 
 .link1:hover,
@@ -75,73 +102,92 @@ header {
 	transform: translateY(-2px);
 }
 
-/* Tutorial banner + overlapping dialogue box */
+/* Tutorial banner */
+.instruc-box {
+	position: relative;
+	width: min(880px, 88vw);
+	margin: 12px 0 0 76px;
+	padding: 20px 26px;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #061233 0%, #102b6e 60%, #1b3f8f 100%);
+	border: 1px solid rgba(155, 185, 255, 0.35);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	cursor: pointer;
+	z-index: 20;
+	box-sizing: border-box;
+}
+
+.instruc-image img {
+	width: 118px;
+	height: 118px;
+	object-fit: cover;
+	border-radius: 4px;
+	display: block;
+}
+
+.instruc-text {
+	margin: 0;
+	font-family: "Micro 5", sans-serif;
+	font-size: 32px;
+	letter-spacing: 1px;
+}
+
+/* Overlapping dialogue popup */
 .popup-container {
 	position: relative;
-	width: min(920px, 92vw);
-	margin: 12px auto 0 76px;
-	z-index: 20;
+	width: min(760px, 84vw);
+	margin: -18px 0 16px 260px;
+	z-index: 35;
 }
 
 .popup-box {
 	position: relative;
-	display: flex;
-	align-items: flex-start;
-	gap: 24px;
-	padding: 22px 26px 34px;
+	padding: 22px 28px;
 	border-radius: 10px;
-	background: linear-gradient(180deg, #061233 0%, #102b6e 55%, #1d4396 100%);
-	border: 1px solid rgba(155, 185, 255, 0.35);
-	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+	background: linear-gradient(180deg, #1b439c 0%, #2d5ec4 55%, #4a7be0 100%);
+	border: 1px solid rgba(210, 226, 255, 0.45);
+	box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
 	animation: fadeIn 0.35s ease;
 }
 
-.popup-text {
-	position: relative;
-	margin-top: 66px;
-	margin-left: 48px;
-	padding: 22px 26px;
-	border-radius: 10px;
-	background: linear-gradient(180deg, #1b439c 0%, #2d5ec4 52%, #4a7be0 100%);
-	border: 1px solid rgba(210, 226, 255, 0.45);
-	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-	color: white;
-	font-family: "Micro 5", sans-serif;
-	font-size: 28px;
-	line-height: 1.25;
-	z-index: 30;
-}
-
-/* Standing robot cutout overlapping tutorial & form */
 .popup-image {
-	position: absolute;
-	left: 135px;
-	top: 76px;
-	width: 155px;
+	position: fixed;
+	left: 175px;
+	top: 195px;
+	width: 165px;
 	height: auto;
 	pointer-events: none;
-	z-index: 40;
+	z-index: 45;
+}
+
+.popup-text {
+	margin: 0;
+	color: white;
+	font-family: "Micro 5", sans-serif;
+	font-size: 29px;
+	line-height: 1.25;
 }
 
 /* Calculator panel on the lower left */
 .computation {
 	position: relative;
 	width: min(410px, 90vw);
-	margin: -28px 0 24px 76px;
+	margin: -46px 0 28px 76px;
 	padding: 24px 26px;
 	border-radius: 16px;
 	background: linear-gradient(180deg, #12317a 0%, #2852ad 100%);
 	border: 1.5px solid rgba(170, 198, 255, 0.4);
 	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-	color: white;
 	font-family: "Micro 5", sans-serif;
 	font-size: 26px;
 	box-sizing: border-box;
 	z-index: 25;
 }
 
-.computation label,
-.computation .row {
+.computation #input > div {
 	display: grid;
 	grid-template-columns: 1fr 125px;
 	align-items: center;
@@ -149,7 +195,7 @@ header {
 	margin-bottom: 10px;
 }
 
-input {
+input[type="number"] {
 	width: 100%;
 	box-sizing: border-box;
 	color: white;
@@ -161,6 +207,72 @@ input {
 	font-size: 22px;
 }
 
-.button-row,
-.computation button {
-	
+button {
+	font-family: "Micro 5", sans-serif;
+	font-size: 24px;
+	color: white;
+	background: linear-gradient(180deg, #132554 0%, #09122b 100%);
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 6px;
+	padding: 6px 14px;
+	margin-top: 6px;
+	margin-right: 8px;
+	cursor: pointer;
+}
+
+button:hover {
+	filter: brightness(1.15);
+}
+
+/* Output table & video aside */
+#tableContainer {
+	width: min(880px, 90vw);
+	margin: 16px 0 24px 76px;
+}
+
+#asideBox {
+	display: none;
+	width: min(640px, 90vw);
+	margin: 16px 0 48px 76px;
+	padding: 18px;
+	border-radius: 12px;
+	background: rgba(12, 33, 82, 0.88);
+}
+
+#asideVideo {
+	width: 100%;
+	border-radius: 8px;
+}
+
+/* Footer */
+footer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 36px;
+	background: #070d42;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 200;
+}
+
+footer p {
+	margin: 0;
+	color: white;
+	font-family: 'Bigelow Rules', serif;
+	font-size: 18px;
+	letter-spacing: 2px;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
