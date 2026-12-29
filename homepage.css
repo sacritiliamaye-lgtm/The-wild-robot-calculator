@@ -152,18 +152,16 @@ end,
     box-sizing: border-box;
 }
 
-.end {
-    position: fixed;
-    top: auto;
+position: fixed;
+    top: auto ;
     left: auto;
-    bottom: 30px;
+    bottom: 40px;
     right: 90px;
     width: 520px;
     margin: 0;
     transform: none;
     pointer-events: none;
     z-index: 25;
-}
 
 .end img {
     position: static;
