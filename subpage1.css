@@ -2,10 +2,15 @@
     box-sizing: border-box;
 }
 
+html,
 body {
     margin: 0;
-    padding: 120px 70px 72px 70px;
+    padding: 0;
     min-height: 100vh;
+}
+
+body {
+    padding: 124px 70px 104px 70px;
     background-color: #040e26;
     background-image: url("BG.gif");
     background-position: center center;
@@ -17,6 +22,7 @@ body {
     align-items: flex-start;
     gap: 28px;
     overflow-x: hidden;
+    color: #ffffff;
 }
 
 /* Header */
@@ -62,14 +68,17 @@ header .logo img {
     width: auto;
 }
 
-.link1, .link2, .link3 {
-    z-index: 200;
-    display: flex;
+.link1,
+.link2,
+.link3 {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    z-index: 200;
+    display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     font-family: 'Microsoft JhengHei Light', sans-serif;
     letter-spacing: 3px;
     font-size: 17px;
@@ -81,7 +90,9 @@ header .logo img {
 .link2 { left: 49%; }
 .link3 { left: 56%; }
 
-.link1:hover, .link2:hover, .link3:hover {
+.link1:hover,
+.link2:hover,
+.link3:hover {
     transform: translateY(-50%) scale(1.08);
 }
 
@@ -97,17 +108,17 @@ header .logo img {
 }
 
 .popup-box {
-    background: linear-gradient(#040e26, #1842a3, #6b8bd6);
     position: relative;
-    width: 680px;
+    width: min(680px, calc(100% - 60px));
     min-height: 220px;
     padding: 30px 40px;
     border-radius: 10px;
-    z-index: 2001;
+    background: linear-gradient(#040e26, #1842a3, #6b8bd6);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 2001;
     animation: fadeIn 0.25s ease;
 }
 
@@ -140,21 +151,21 @@ header .logo img {
     }
 }
 
-/* Instruction Box (normal flow above calculator) */
+/* Instruction Box (normal flow so it never overlaps on scroll) */
 .instruc-box {
-    background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-    position: static;
+    position: relative;
+    z-index: 1;
     width: min(920px, calc(100% - 300px));
     min-height: 210px;
     height: auto;
     padding: 20px 25px;
     margin: 0;
     border-radius: 10px;
-    z-index: 500;
+    background: linear-gradient(#040e26, #1842a3, #6b8bd6);
+    border: 3px solid #09115c;
     display: flex;
     align-items: center;
     gap: 28px;
-    border: 3px solid #09115c;
     cursor: pointer;
 }
 
@@ -185,17 +196,18 @@ header .logo img {
 
 /* Computation Box (Givens Container) */
 .computation {
-    position: static;
-    background: linear-gradient(#0c2e7d, #446ac2);
-    border-radius: 20px;
-    color: #ffffff;
-    font-family: "Micro 5", sans-serif;
-    font-size: 24px;
-    padding: 22px 28px;
-    border: 2px solid #02042e;
+    position: relative;
+    z-index: 2;
     width: fit-content;
     min-width: 440px;
     height: auto;
+    padding: 22px 28px;
+    border-radius: 20px;
+    background: linear-gradient(#0c2e7d, #446ac2);
+    border: 2px solid #02042e;
+    color: #ffffff;
+    font-family: "Micro 5", sans-serif;
+    font-size: 24px;
 }
 
 .computation #input div {
@@ -211,25 +223,25 @@ header .logo img {
 }
 
 .computation input {
+    width: 150px;
+    padding: 4px 8px;
     color: #ffffff;
     background: #446ac2;
     border: 1px solid #9ab4f0;
-    padding: 4px 8px;
-    width: 150px;
     font-size: 16px;
 }
 
 .computation button {
     color: #ffffff;
     font-family: "Micro 5", sans-serif;
+    font-size: 20px;
     border-radius: 8px;
     background-color: #0c1833;
-    font-size: 20px;
+    border: 1px solid #5d6887;
     padding: 4px 12px;
     margin-top: 8px;
     margin-right: 6px;
     cursor: pointer;
-    border: 1px solid #5d6887;
     transition: transform 0.15s ease, background 0.15s ease;
 }
 
@@ -240,8 +252,9 @@ button:hover {
 
 /* Output Table */
 #tableContainer {
-    position: static;
-    padding-bottom: 40px;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 24px;
 }
 
 table {
@@ -253,7 +266,8 @@ table {
     font-size: 24px;
 }
 
-th, td {
+th,
+td {
     border: 1px solid #ffffff;
     padding: 10px;
     text-align: center;
@@ -266,10 +280,10 @@ th, td {
     right: 20px;
     top: 115px;
     width: 260px;
-    background: linear-gradient(#040e26, #1842a3, #6b8bd6);
-    color: #ffffff;
     padding: 15px;
     border-radius: 10px;
+    background: linear-gradient(#040e26, #1842a3, #6b8bd6);
+    color: #ffffff;
     box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
     text-align: center;
     z-index: 600;
@@ -291,12 +305,12 @@ th, td {
 
 /* Footer */
 footer {
-    background: #070d42;
-    width: 100%;
-    height: 40px;
     position: fixed;
     bottom: 0;
     left: 0;
+    width: 100%;
+    height: 40px;
+    background: #070d42;
     z-index: 700;
     display: flex;
     align-items: center;
@@ -311,7 +325,7 @@ footer p {
     margin: 0;
 }
 
-/* Force link color last */
+/* Links */
 a,
 a:link,
 a:visited,
@@ -320,4 +334,25 @@ a:active,
 header a {
     color: #ffffff !important;
     text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    body {
+        padding: 116px 24px 96px 24px;
+    }
+
+    .instruc-box {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .computation {
+        min-width: 0;
+        width: 100%;
+    }
+
+    table {
+        width: 100%;
+    }
 }
