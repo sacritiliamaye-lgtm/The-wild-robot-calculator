@@ -6,7 +6,7 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background: #040e26 url("./BG.gif") center / cover no-repeat fixed;
+    background: #040e26 url("./BG.gif");
 }
 
 header {
