@@ -157,7 +157,7 @@ aside > p {
 
 .end {
     position: fixed;
-    top: calc(50% + 104px);
+    top: calc(50% + 50px);
     bottom: auto;
     right: 4vw;
     width: 47vw;
