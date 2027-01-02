@@ -163,7 +163,6 @@ end,
     transform: none !important;
     pointer-events: none;
     z-index: 25;
-    max-width: 100%;
 }
 
 .end img {
